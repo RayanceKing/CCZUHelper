@@ -7,6 +7,7 @@
 
 import Foundation
 import AppIntents
+import Combine
 
 /// 课程数据传输对象（用于序列化 Course 模型）
 struct CourseDTO: Codable, Identifiable {

@@ -6,6 +6,7 @@
 //  根据 Supabase 数据库类型定义生成的模型
 
 import Foundation
+import Combine
 
 // MARK: - Enums
 

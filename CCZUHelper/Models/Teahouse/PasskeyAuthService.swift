@@ -12,13 +12,13 @@
 //
 
 import Foundation
+import Combine
 @_spi(Experimental) import Supabase
 #if canImport(AuthenticationServices)
 import AuthenticationServices
 #endif
 #if canImport(UIKit)
 import UIKit
-import Combine
 #endif
 #if canImport(AppKit)
 import AppKit
