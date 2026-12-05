@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import Combine
 
 /// 茶楼帖子数据模型
 @Model

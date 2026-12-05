@@ -7,6 +7,7 @@
 
 import AppIntents
 import SwiftUI
+import Combine
 
 nonisolated private func intentL(_ key: String) -> String {
     Bundle.main.localizedString(forKey: key, value: key, table: nil)

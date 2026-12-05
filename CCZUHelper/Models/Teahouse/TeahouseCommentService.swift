@@ -7,6 +7,7 @@
 
 import Foundation
 import Supabase
+import Combine
 
 /// 茶楼评论服务 - 负责评论的CRUD操作
 @MainActor
