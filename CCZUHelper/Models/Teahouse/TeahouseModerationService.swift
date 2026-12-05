@@ -7,6 +7,7 @@
 
 import Foundation
 import Supabase
+import Combine
 
 /// 茶楼管理服务 - 负责举报、屏蔽和管理员功能
 @MainActor

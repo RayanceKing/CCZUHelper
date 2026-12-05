@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Combine
 
 /// 网络请求相关的错误类型
 enum NetworkError: Error, LocalizedError {

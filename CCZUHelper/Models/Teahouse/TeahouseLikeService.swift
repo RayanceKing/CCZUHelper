@@ -7,6 +7,7 @@
 
 import Foundation
 import Supabase
+import Combine
 
 /// 茶楼点赞服务 - 负责点赞相关操作
 @MainActor

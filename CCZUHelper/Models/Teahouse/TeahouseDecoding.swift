@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Combine
 
 enum TeahouseDecoding {
     nonisolated static func makeJSONDecoder() -> JSONDecoder {

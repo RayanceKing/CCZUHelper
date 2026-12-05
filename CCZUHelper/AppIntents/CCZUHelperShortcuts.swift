@@ -6,6 +6,7 @@
 //
 
 import AppIntents
+import Combine
 
 /// CCZUHelper 快捷指令提供者
 struct CCZUHelperShortcuts: AppShortcutsProvider {
