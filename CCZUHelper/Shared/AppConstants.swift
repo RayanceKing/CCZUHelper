@@ -116,6 +116,9 @@ struct KeychainServices {
 
     /// 茶馆系统 Keychain 服务标识符
     static let teahouseKeychain = "com.stuwang.edupal.teahouse"
+
+    /// 图书馆座位系统 Keychain 服务标识符（账号与教务系统独立）
+    static let librarySeatKeychain = "com.stuwang.edupal.librarySeat"
 }
 
 // MARK: - App Group 标识符

@@ -117,6 +117,9 @@ class AppSettings {
         static let enableExamNotification = "enableExamNotification"
         static let courseNotificationTime = "courseNotificationTime"
         static let examNotificationTime = "examNotificationTime"
+        static let enableLibrarySeatStartReminder = "enableLibrarySeatStartReminder"
+        static let enableLibrarySeatEndReminder = "enableLibrarySeatEndReminder"
+        static let librarySeatReminderTime = "librarySeatReminderTime"
       static let enableLiveActivity = "enableLiveActivity"
         static let userAvatarPath = "userAvatarPath"
         static let enableCalendarSync = "enableCalendarSync"
@@ -226,6 +229,21 @@ class AppSettings {
         didSet { UserDefaults.standard.set(examNotificationTime.rawValue, forKey: Keys.examNotificationTime) }
     }
 
+    /// 图书馆选座：预约开始前提醒
+    var enableLibrarySeatStartReminder: Bool {
+        didSet { UserDefaults.standard.set(enableLibrarySeatStartReminder, forKey: Keys.enableLibrarySeatStartReminder) }
+    }
+
+    /// 图书馆选座：预约即将结束提醒
+    var enableLibrarySeatEndReminder: Bool {
+        didSet { UserDefaults.standard.set(enableLibrarySeatEndReminder, forKey: Keys.enableLibrarySeatEndReminder) }
+    }
+
+    /// 图书馆选座两种提醒共用的提前时间（15 / 30 / 60 分钟）
+    var librarySeatReminderTime: NotificationTime {
+        didSet { UserDefaults.standard.set(librarySeatReminderTime.rawValue, forKey: Keys.librarySeatReminderTime) }
+    }
+
       var enableLiveActivity: Bool {
           didSet { UserDefaults.standard.set(enableLiveActivity, forKey: Keys.enableLiveActivity) }
       }
@@ -318,6 +336,11 @@ class AppSettings {
         
         let examNotificationTimeRaw = defaults.integer(forKey: Keys.examNotificationTime)
         self.examNotificationTime = NotificationTime(rawValue: examNotificationTimeRaw) ?? .none
+
+        self.enableLibrarySeatStartReminder = defaults.object(forKey: Keys.enableLibrarySeatStartReminder) as? Bool ?? false
+        self.enableLibrarySeatEndReminder = defaults.object(forKey: Keys.enableLibrarySeatEndReminder) as? Bool ?? false
+        let libraryReminderRaw = defaults.integer(forKey: Keys.librarySeatReminderTime)
+        self.librarySeatReminderTime = NotificationTime(rawValue: libraryReminderRaw) ?? .none
 
           // 加载实时活动设置
           self.enableLiveActivity = defaults.object(forKey: Keys.enableLiveActivity) as? Bool ?? false
@@ -475,6 +498,9 @@ class AppSettings {
             Keys.enableExamNotification: enableExamNotification,
             Keys.courseNotificationTime: courseNotificationTime.rawValue,
             Keys.examNotificationTime: examNotificationTime.rawValue,
+            Keys.enableLibrarySeatStartReminder: enableLibrarySeatStartReminder,
+            Keys.enableLibrarySeatEndReminder: enableLibrarySeatEndReminder,
+            Keys.librarySeatReminderTime: librarySeatReminderTime.rawValue,
             Keys.timelineDisplayMode: timelineDisplayMode.rawValue,
             Keys.useLiquidGlass: useLiquidGlass,
             Keys.hideTeahouseBanners: hideTeahouseBanners,
@@ -507,6 +533,15 @@ class AppSettings {
         }
         if let raw = payload[Keys.examNotificationTime] as? Int, let t = NotificationTime(rawValue: raw) {
             examNotificationTime = t
+        }
+        if let value = payload[Keys.enableLibrarySeatStartReminder] as? Bool {
+            enableLibrarySeatStartReminder = value
+        }
+        if let value = payload[Keys.enableLibrarySeatEndReminder] as? Bool {
+            enableLibrarySeatEndReminder = value
+        }
+        if let raw = payload[Keys.librarySeatReminderTime] as? Int, let t = NotificationTime(rawValue: raw) {
+            librarySeatReminderTime = t
         }
         if let raw = payload[Keys.timelineDisplayMode] as? Int, let mode = TimelineDisplayMode(rawValue: raw) {
             timelineDisplayMode = mode

@@ -18,7 +18,6 @@
 		455661F62F4DC9910043532C /* WatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 455661E52F4DC9900043532C /* WatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		458F2C5230515A3800EF9A30 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 458F2C5130515A3800EF9A30 /* CCZUKit */; };
 		458F2C5530515B8C00EF9A30 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 458F2C5430515B8C00EF9A30 /* CCZUKit */; };
-		458F2F5030515E5800EF9A30 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 458F2F4F30515E5800EF9A30 /* CCZUKit */; };
 		459984542EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
 		459984552EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
 		459984562EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
@@ -28,6 +27,8 @@
 		45A0E66B2F553FAE00CABD59 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E66A2F553FAE00CABD59 /* Realtime */; };
 		45A0E66D2F553FAE00CABD59 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E66C2F553FAE00CABD59 /* Storage */; };
 		45A0E66F2F553FBD00CABD59 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E66E2F553FBD00CABD59 /* Supabase */; };
+		45A6CC5A30DA6770006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC5930DA6770006C1981 /* CCZUKit */; };
+		45A6CC6130DA68B8006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC6030DA68B8006C1981 /* CCZUKit */; };
 		45ADB57E2F55388F0074995A /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 45ADB57D2F55388F0074995A /* MarkdownUI */; };
 		45AF75BA2F5923C000D59BFE /* Mantis in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 45AF75B92F5923C000D59BFE /* Mantis */; };
 /* End PBXBuildFile section */
@@ -249,10 +250,11 @@
 			files = (
 				458F2C5530515B8C00EF9A30 /* CCZUKit in Frameworks */,
 				45A0E66F2F553FBD00CABD59 /* Supabase in Frameworks */,
-				458F2F5030515E5800EF9A30 /* CCZUKit in Frameworks */,
+				45A6CC5A30DA6770006C1981 /* CCZUKit in Frameworks */,
 				458F2C5230515A3800EF9A30 /* CCZUKit in Frameworks */,
 				45A0E66B2F553FAE00CABD59 /* Realtime in Frameworks */,
 				45A0E6652F553FAE00CABD59 /* Auth in Frameworks */,
+				45A6CC6130DA68B8006C1981 /* CCZUKit in Frameworks */,
 				45AF75BA2F5923C000D59BFE /* Mantis in Frameworks */,
 				45A0E6692F553FAE00CABD59 /* PostgREST in Frameworks */,
 				45A0E6672F553FAE00CABD59 /* Functions in Frameworks */,
@@ -382,7 +384,8 @@
 				451AB6AD3015C1EE006E7AD9 /* Kingfisher */,
 				458F2C5130515A3800EF9A30 /* CCZUKit */,
 				458F2C5430515B8C00EF9A30 /* CCZUKit */,
-				458F2F4F30515E5800EF9A30 /* CCZUKit */,
+				45A6CC5930DA6770006C1981 /* CCZUKit */,
+				45A6CC6030DA68B8006C1981 /* CCZUKit */,
 			);
 			productName = CCZUHelper;
 			productReference = 4500C7672EDC539F0023FA7D /* CCZUHelper.app */;
@@ -585,7 +588,7 @@
 				45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */,
 				45AF75B82F5923C000D59BFE /* XCRemoteSwiftPackageReference "Mantis" */,
 				451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */,
-				458F2F4E30515E5800EF9A30 /* XCRemoteSwiftPackageReference "CCZUKit" */,
+				45A6CC5F30DA68B8006C1981 /* XCLocalSwiftPackageReference "../CCZUKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4500C7682EDC539F0023FA7D /* Products */;
@@ -1518,6 +1521,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		45A6CC5F30DA68B8006C1981 /* XCLocalSwiftPackageReference "../CCZUKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../CCZUKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -1525,14 +1535,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 8.12.0;
-			};
-		};
-		458F2F4E30515E5800EF9A30 /* XCRemoteSwiftPackageReference "CCZUKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RayanceKing/CCZUKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.1.6;
 			};
 		};
 		45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
@@ -1578,11 +1580,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = CCZUKit;
 		};
-		458F2F4F30515E5800EF9A30 /* CCZUKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 458F2F4E30515E5800EF9A30 /* XCRemoteSwiftPackageReference "CCZUKit" */;
-			productName = CCZUKit;
-		};
 		45A0E6642F553FAE00CABD59 /* Auth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
@@ -1612,6 +1609,14 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		45A6CC5930DA6770006C1981 /* CCZUKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CCZUKit;
+		};
+		45A6CC6030DA68B8006C1981 /* CCZUKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CCZUKit;
 		};
 		45ADB57D2F55388F0074995A /* MarkdownUI */ = {
 			isa = XCSwiftPackageProductDependency;

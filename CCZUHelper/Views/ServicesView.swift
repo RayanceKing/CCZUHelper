@@ -61,6 +61,7 @@ struct ServicesView: View {
     @State private var showElectricityQuery = false
     @State private var showCompetitionQuery = false
     @State private var showFitnessScore = false
+    @State private var showLibrarySeat = false
     @State private var selectedURLWrapper: URLWrapper?
     #if os(macOS)
     @State private var macCurrentRoute: MacServiceRoute? = nil
@@ -74,6 +75,7 @@ struct ServicesView: View {
         ServiceItem(title: "services.exam_schedule".localized, icon: "calendar.badge.clock", color: .purple),
         ServiceItem(title: "electricity.title".localized, icon: "bolt.fill", color: .green),
         ServiceItem(title: "services.competition_query".localized, icon: "trophy.fill", color: .yellow),
+        ServiceItem(title: "library.seat.title".localized, icon: "book.closed", color: .teal),
     ]
     
     private let columns = [
@@ -157,6 +159,10 @@ struct ServicesView: View {
             }
             .sheet(isPresented: $showFitnessScore) {
                 FitnessTestScoreView()
+                    .environment(settings)
+            }
+            .sheet(isPresented: $showLibrarySeat) {
+                LibrarySeatView()
                     .environment(settings)
             }
             #if canImport(UIKit)
@@ -312,6 +318,7 @@ struct ServicesView: View {
         let electricityTitle = "electricity.title".localized
         let competitionTitle = "services.competition_query".localized
         let fitnessScoreTitle = "services.fitness_score".localized
+        let librarySeatTitle = "library.seat.title".localized
         
         switch title {
         case gradeQueryTitle:
@@ -326,6 +333,8 @@ struct ServicesView: View {
             showCompetitionQuery = true
         case fitnessScoreTitle:
             showFitnessScore = true
+        case librarySeatTitle:
+            showLibrarySeat = true
         default:
             break
         }
@@ -343,6 +352,7 @@ struct ServicesView: View {
                         .init(route: .examSchedule),
                         .init(route: .electricityQuery),
                         .init(route: .competitionQuery),
+                        .init(route: .librarySeat),
                     ]
                 )
 
@@ -406,6 +416,10 @@ struct ServicesView: View {
                 .environment(\.serviceEmbeddedNavigation, true)
         case .trainingPlan:
             TrainingPlanView()
+                .environment(settings)
+                .environment(\.serviceEmbeddedNavigation, true)
+        case .librarySeat:
+            LibrarySeatView()
                 .environment(settings)
                 .environment(\.serviceEmbeddedNavigation, true)
         }
@@ -525,6 +539,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
     case courseEvaluation
     case courseSelection
     case trainingPlan
+    case librarySeat
 
     var id: String { rawValue }
 
@@ -539,6 +554,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
         case .courseEvaluation: return "services.course_evaluation".localized
         case .courseSelection: return "services.course_selection".localized
         case .trainingPlan: return "services.training_plan".localized
+        case .librarySeat: return "library.seat.title".localized
         }
     }
 
@@ -553,6 +569,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
         case .courseEvaluation: return "hand.thumbsup"
         case .courseSelection: return "checklist"
         case .trainingPlan: return "doc.text"
+        case .librarySeat: return "book.closed"
         }
     }
 
@@ -567,6 +584,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
         case .courseEvaluation: return .pink
         case .courseSelection: return .indigo
         case .trainingPlan: return .mint
+        case .librarySeat: return .teal
         }
     }
 }
