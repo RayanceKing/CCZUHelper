@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		4502F37C2F4D77DE00EE98BB /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45D226192F4B67E1008F27CC /* StoreKit.framework */; };
 		451AB6AE3015C1EE006E7AD9 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 451AB6AD3015C1EE006E7AD9 /* Kingfisher */; };
+		451CC75430D153DA00713D10 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451CC75330D153DA00713D10 /* CCZUKit */; };
+		451CC75730D1547C00713D10 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451CC75630D1547C00713D10 /* CCZUKit */; };
+		451CC8E130D1581300713D10 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451CC8E030D1581300713D10 /* CCZUKit */; };
 		4555E0352EE1D1FC008E1606 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0342EE1D1FC008E1606 /* WidgetKit.framework */; };
 		4555E0372EE1D1FC008E1606 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0362EE1D1FC008E1606 /* SwiftUI.framework */; };
 		4555E0442EE1D1FD008E1606 /* CCZUHelperWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4555E0322EE1D1FC008E1606 /* CCZUHelperWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -1020,8 +1023,8 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupalTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1034,7 +1037,7 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CCZUHelper.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CCZUHelper";
-				XROS_DEPLOYMENT_TARGET = 26.1;
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Debug;
 		};
@@ -1047,8 +1050,8 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupalTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1061,7 +1064,7 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CCZUHelper.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CCZUHelper";
-				XROS_DEPLOYMENT_TARGET = 26.1;
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
 		};
@@ -1073,8 +1076,8 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupalUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1087,7 +1090,7 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_TARGET_NAME = CCZUHelper;
-				XROS_DEPLOYMENT_TARGET = 26.1;
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Debug;
 		};
@@ -1099,8 +1102,8 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupalUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1113,7 +1116,7 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				TEST_TARGET_NAME = CCZUHelper;
-				XROS_DEPLOYMENT_TARGET = 26.1;
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
 		};
@@ -1579,12 +1582,17 @@
 			package = 451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
 		};
-		458F2C5130515A3800EF9A30 /* CCZUKit */ = {
+		451CC75330D153DA00713D10 /* CCZUKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CCZUKit;
 		};
-		458F2C5430515B8C00EF9A30 /* CCZUKit */ = {
+		451CC75630D1547C00713D10 /* CCZUKit */ = {
 			isa = XCSwiftPackageProductDependency;
+			productName = CCZUKit;
+		};
+		451CC8E030D1581300713D10 /* CCZUKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 451CC8DF30D1581300713D10 /* XCRemoteSwiftPackageReference "CCZUKit" */;
 			productName = CCZUKit;
 		};
 		45A0E6642F553FAE00CABD59 /* Auth */ = {

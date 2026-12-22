@@ -4,6 +4,14 @@
     {
       "id" : "561A9000-0365-49D8-B98A-6B5CD5251BB2",
       "name" : "CCZUHelper"
+    },
+    {
+      "id" : "2e8c05db-5e6c-424d-96c2-9bbbef5ac96c",
+      "name" : "CCZUHelperLite Watch App"
+    },
+    {
+      "id" : "c1feef1c-4471-4eff-9467-5d833f410063",
+      "name" : "CCZUKit"
     }
   ]
 }
