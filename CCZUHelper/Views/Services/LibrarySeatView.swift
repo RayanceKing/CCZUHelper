@@ -152,10 +152,12 @@ struct LibrarySeatView: View {
             .sheet(item: $captchaChallenge) { challenge in
                 LibraryCaptchaView(
                     challenge: challenge,
-                    onConfirm: { points in
-                        Task { await confirmCaptcha(challenge, points: points) }
+                    onConfirm: { active, points in
+                        Task { await confirmCaptcha(active, points: points) }
                     },
-                    onRefresh: { Task { await loadCaptcha() } }
+                    onRefresh: {
+                        await refreshCaptcha()
+                    }
                 )
             }
             .task {
@@ -610,6 +612,19 @@ struct LibrarySeatView: View {
         }
     }
 
+    /// 验证码弹窗内「换一张」：只拉取新挑战交给弹窗刷新，不改动已呈现的 sheet item，
+    /// 避免弹窗被关闭重建后残留上一张的选中状态。
+    @MainActor
+    private func refreshCaptcha() async -> LibraryCaptchaChallenge? {
+        guard let library else { return nil }
+        do {
+            return try await library.getCaptchaChallenge()
+        } catch {
+            errorMessage = TeachingErrorPresentation.message(for: error) ?? error.localizedDescription
+            return nil
+        }
+    }
+
     @MainActor
     private func confirmCaptcha(_ challenge: LibraryCaptchaChallenge, points: [LibraryCaptchaPoint]) async {
         guard let library, let seat = pendingSeat else { return }
@@ -822,7 +837,7 @@ struct LibrarySeatView: View {
     private static let openingMinutes = 8 * 60
     private static let closingMinutes = 22 * 60
 
-    private static func isActiveReservation(_ reservation: LibraryReservation) -> Bool {
+    nonisolated private static func isActiveReservation(_ reservation: LibraryReservation) -> Bool {
         guard let status = reservation.status?.uppercased() else { return true }
         return ["CHECK_IN", "AWAY", "RESERVE", "RESERVED", "WAIT"].contains(status)
     }

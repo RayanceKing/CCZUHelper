@@ -90,60 +90,6 @@ struct GetScheduleForSpecificDateIntent: AppIntent {
     }
 }
 
-/// 检查是否有课意图
-struct HasClassTodayIntent: AppIntent {
-    static var title: LocalizedStringResource = "intent.has_class_today.title"
-    static var description = IntentDescription("intent.has_class_today.description")
-    static var openAppWhenRun: Bool = false
-
-    func perform() async throws -> some IntentResult & ReturnsValue<Bool> {
-        guard let username = UserDefaults.standard.string(forKey: "username") else {
-            throw IntentError.notLoggedIn
-        }
-
-        guard let courses = await AppIntentsDataCache.shared.getCourses(for: username, on: Date()) else {
-            throw IntentError.noDataAvailable
-        }
-        return .result(value: !courses.isEmpty)
-    }
-}
-
-/// 获取下一节课意图
-struct GetNextClassIntent: AppIntent {
-    static var title: LocalizedStringResource = "intent.get_next_class.title"
-    static var description = IntentDescription("intent.get_next_class.description")
-    static var openAppWhenRun: Bool = false
-
-    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        guard let username = UserDefaults.standard.string(forKey: "username") else {
-            throw IntentError.notLoggedIn
-        }
-
-        let now = Date()
-        guard let todayCourses = await AppIntentsDataCache.shared.getCourses(for: username, on: now) else {
-            throw IntentError.noDataAvailable
-        }
-        let nextCourse = await MainActor.run {
-            ScheduleSelection.currentOrNext(
-                in: todayCourses, at: now, timeSlot: { $0.timeSlot }, duration: { $0.duration },
-                classTime: { ClassTimeManager.shared.getClassTime(for: $0) }
-            )
-        }
-        if let course = nextCourse {
-            let endSlot = course.timeSlot + course.duration - 1
-            var result = "\(intentL("intent.next_class.prefix")):\n\n"
-            result += "📚 \(course.name)\n"
-            result += "   \(intentL("intent.field.time")): \(course.timeSlot)-\(endSlot)节\n"
-            result += "   \(intentL("intent.field.location")): \(course.location)\n"
-            result += "   \(intentL("intent.field.teacher")): \(course.teacher)\n"
-            return .result(value: result, dialog: IntentDialog(stringLiteral: intentL("intent.next_class.prefix")))
-        }
-
-        let speech = intentL("intent.next_class.none_today")
-        return .result(value: speech, dialog: IntentDialog(stringLiteral: speech))
-    }
-}
-
 /// 课程实体
 struct CourseEntity: AppEntity {
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "intent.entity.course"

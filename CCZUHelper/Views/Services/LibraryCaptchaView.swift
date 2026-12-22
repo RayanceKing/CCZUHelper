@@ -10,18 +10,32 @@ import SwiftUI
 import CCZUKit
 
 struct LibraryCaptchaView: View {
-    let challenge: LibraryCaptchaChallenge
-    let onConfirm: ([LibraryCaptchaPoint]) -> Void
-    let onRefresh: () -> Void
+    let onConfirm: (LibraryCaptchaChallenge, [LibraryCaptchaPoint]) -> Void
+    let onRefresh: () async -> LibraryCaptchaChallenge?
 
     @Environment(\.dismiss) private var dismiss
+    @State private var activeChallenge: LibraryCaptchaChallenge
     @State private var points: [LibraryCaptchaPoint] = []
+    @State private var isRecognizing = false
+    @State private var isRefreshing = false
+    @State private var usingSuggestion = false
+    @State private var suggestionConfidence: Int?
+
+    init(
+        challenge: LibraryCaptchaChallenge,
+        onConfirm: @escaping (LibraryCaptchaChallenge, [LibraryCaptchaPoint]) -> Void,
+        onRefresh: @escaping () async -> LibraryCaptchaChallenge?
+    ) {
+        self.onConfirm = onConfirm
+        self.onRefresh = onRefresh
+        _activeChallenge = State(initialValue: challenge)
+    }
 
     private let canvasWidth: CGFloat = 330
     private let canvasHeight: CGFloat = 200
 
     private var imageSize: CGSize {
-        LibrarySeatImage.size(of: challenge.imageData)
+        LibrarySeatImage.size(of: activeChallenge.imageData)
     }
 
     private var cssHeight: CGFloat {
@@ -34,7 +48,7 @@ struct LibraryCaptchaView: View {
             VStack(spacing: 14) {
                 HStack {
                     Text("library.seat.captcha.instruction".localized)
-                    if let wordImage = LibrarySeatImage.image(from: challenge.wordImageData) {
+                    if let wordImage = LibrarySeatImage.image(from: activeChallenge.wordImageData) {
                         wordImage
                             .resizable()
                             .aspectRatio(contentMode: .fit)
@@ -45,20 +59,31 @@ struct LibraryCaptchaView: View {
 
                 GeometryReader { geometry in
                     ZStack {
-                        if let image = LibrarySeatImage.image(from: challenge.imageData) {
+                        if let image = LibrarySeatImage.image(from: activeChallenge.imageData) {
                             image
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                         }
 
                         ForEach(Array(points.enumerated()), id: \.offset) { _, point in
-                            Circle()
-                                .fill(Color.red.opacity(0.45))
-                                .frame(width: 20, height: 20)
-                                .position(
-                                    x: CGFloat(point.x) / canvasWidth * geometry.size.width,
-                                    y: CGFloat(point.y) / cssHeight * geometry.size.height
-                                )
+                            if usingSuggestion && points.count == 1 {
+                                Circle()
+                                    .stroke(Color.orange, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                                    .background(Circle().fill(Color.orange.opacity(0.18)))
+                                    .frame(width: 24, height: 24)
+                                    .position(
+                                        x: CGFloat(point.x) / canvasWidth * geometry.size.width,
+                                        y: CGFloat(point.y) / cssHeight * geometry.size.height
+                                    )
+                            } else {
+                                Circle()
+                                    .fill(Color.red.opacity(0.45))
+                                    .frame(width: 20, height: 20)
+                                    .position(
+                                        x: CGFloat(point.x) / canvasWidth * geometry.size.width,
+                                        y: CGFloat(point.y) / cssHeight * geometry.size.height
+                                    )
+                            }
                         }
                     }
                     .frame(width: geometry.size.width, height: geometry.size.height)
@@ -69,29 +94,54 @@ struct LibraryCaptchaView: View {
                 .background(Color.secondary.opacity(0.08))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
 
-                Text("library.seat.captcha.progress".localized(with: points.count, challenge.wordCheckCount))
+                Text("library.seat.captcha.progress".localized(with: points.count, activeChallenge.wordCheckCount))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 
+                if isRecognizing || isRefreshing {
+                    HStack(spacing: 6) {
+                        ProgressView()
+                            .controlSize(.mini)
+                        Text((isRefreshing ? "library.seat.captcha.refreshing" : "library.seat.captcha.recognizing").localized)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } else if usingSuggestion, let confidence = suggestionConfidence {
+                    Text("library.seat.captcha.auto_filled".localized(with: confidence))
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                        .multilineTextAlignment(.center)
+                }
+
                 HStack {
                     Button {
-                        onRefresh()
-                        dismiss()
+                        guard !isRefreshing else { return }
+                        Task {
+                            isRefreshing = true
+                            defer { isRefreshing = false }
+                            if let fresh = await onRefresh() {
+                                points = []
+                                usingSuggestion = false
+                                suggestionConfidence = nil
+                                activeChallenge = fresh
+                            }
+                        }
                     } label: {
                         Label("library.seat.captcha.refresh".localized, systemImage: "arrow.clockwise")
                     }
+                    .disabled(isRefreshing)
 
                     Spacer()
 
                     Button {
-                        onConfirm(points)
+                        onConfirm(activeChallenge, points)
                         dismiss()
                     } label: {
                         Text("common.confirm".localized)
                             .fontWeight(.semibold)
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(points.count != challenge.wordCheckCount)
+                    .disabled(isRefreshing || points.count != activeChallenge.wordCheckCount)
                 }
             }
             .padding()
@@ -105,11 +155,46 @@ struct LibraryCaptchaView: View {
                 }
             }
         }
+        .task(id: activeChallenge.token) {
+            resetForNewChallenge()
+            await recognize()
+        }
+    }
+
+    /// 换一张后清空上一张遗留的点位与提示，避免旧标记残留、也避免挡住新的自动识别。
+    @MainActor
+    private func resetForNewChallenge() {
+        points = []
+        usingSuggestion = false
+        suggestionConfidence = nil
+        isRecognizing = false
+    }
+
+    /// 本地识别建议位置，仅作预填；用户可随时点选图片覆盖。
+    @MainActor
+    private func recognize() async {
+        let token = activeChallenge.token
+        guard activeChallenge.wordCheckCount == 1 else { return }
+        isRecognizing = true
+        let result = await LibraryCaptchaSolver.shared.suggest(
+            imageData: activeChallenge.imageData,
+            wordImageData: activeChallenge.wordImageData,
+            count: activeChallenge.wordCheckCount
+        )
+        // 等待期间可能已换图，旧结果直接丢弃。
+        guard activeChallenge.token == token, !Task.isCancelled else { return }
+        isRecognizing = false
+        guard let result, points.isEmpty else { return }
+        let x = (result.normalizedPoint.x * canvasWidth).rounded()
+        let y = (result.normalizedPoint.y * cssHeight).rounded()
+        guard x >= 0, x <= canvasWidth, y >= 0, y <= cssHeight else { return }
+        points = [LibraryCaptchaPoint(x: Int(x), y: Int(y))]
+        usingSuggestion = true
+        suggestionConfidence = Int((max(result.confidence, 0) * 100).rounded())
     }
 
     private func addPoint(_ location: CGPoint, in size: CGSize) {
-        guard points.count < challenge.wordCheckCount,
-              imageSize.width > 0, imageSize.height > 0 else { return }
+        guard imageSize.width > 0, imageSize.height > 0 else { return }
 
         let fitScale = min(size.width / imageSize.width, size.height / imageSize.height)
         let displayedWidth = imageSize.width * fitScale
@@ -122,6 +207,8 @@ struct LibraryCaptchaView: View {
         let y = ((location.y - originY) / displayedHeight * cssHeight).rounded()
 
         guard x >= 0, x <= canvasWidth, y >= 0, y <= cssHeight else { return }
+        usingSuggestion = false
+        if points.count >= activeChallenge.wordCheckCount { points.removeAll() }
         points.append(LibraryCaptchaPoint(x: Int(x), y: Int(y)))
     }
 }
@@ -134,7 +221,7 @@ struct LibraryCaptchaView: View {
             wordImageData: Data(),
             imageData: Data()
         ),
-        onConfirm: { _ in },
-        onRefresh: {}
+        onConfirm: { _, _ in },
+        onRefresh: { nil }
     )
 }

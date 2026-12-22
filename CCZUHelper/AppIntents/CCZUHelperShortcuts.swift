@@ -37,30 +37,6 @@ struct CCZUHelperShortcuts: AppShortcutsProvider {
         )
 
         AppShortcut(
-            intent: GetNextClassIntent(),
-            phrases: [
-                "Get my next class in \(.applicationName)",
-                "When is my next class in \(.applicationName)",
-                "\(.applicationName)下一节课",
-                "\(.applicationName)下节课是什么"
-            ],
-            shortTitle: "intent.short.next_class",
-            systemImageName: "clock"
-        )
-        
-        AppShortcut(
-            intent: HasClassTodayIntent(),
-            phrases: [
-                "Do I have class today in \(.applicationName)",
-                "Check if I have class in \(.applicationName)",
-                "\(.applicationName)今天有课吗",
-                "\(.applicationName)今天是否有课"
-            ],
-            shortTitle: "intent.short.has_class_today",
-            systemImageName: "questionmark.circle"
-        )
-        
-        AppShortcut(
             intent: GetScheduleForSpecificDateIntent(),
             phrases: [
                 "Get my \(.applicationName) schedule for a date",
@@ -108,6 +84,18 @@ struct CCZUHelperShortcuts: AppShortcutsProvider {
             systemImageName: "star.circle"
         )
         
+        AppShortcut(
+            intent: ReserveLibrarySeatIntent(),
+            phrases: [
+                "Reserve a library seat in \(.applicationName)",
+                "Book a library seat in \(.applicationName)",
+                "\(.applicationName)预约图书馆座位",
+                "\(.applicationName)预约座位"
+            ],
+            shortTitle: "intent.short.reserve_library_seat",
+            systemImageName: "chair.fill"
+        )
+
         AppShortcut(
             intent: OpenScheduleIntent(),
             phrases: [
