@@ -9,9 +9,6 @@
 /* Begin PBXBuildFile section */
 		4502F37C2F4D77DE00EE98BB /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45D226192F4B67E1008F27CC /* StoreKit.framework */; };
 		451AB6AE3015C1EE006E7AD9 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 451AB6AD3015C1EE006E7AD9 /* Kingfisher */; };
-		451CC75430D153DA00713D10 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451CC75330D153DA00713D10 /* CCZUKit */; };
-		451CC75730D1547C00713D10 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451CC75630D1547C00713D10 /* CCZUKit */; };
-		451CC8E130D1581300713D10 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451CC8E030D1581300713D10 /* CCZUKit */; };
 		4555E0352EE1D1FC008E1606 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0342EE1D1FC008E1606 /* WidgetKit.framework */; };
 		4555E0372EE1D1FC008E1606 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0362EE1D1FC008E1606 /* SwiftUI.framework */; };
 		4555E0442EE1D1FD008E1606 /* CCZUHelperWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4555E0322EE1D1FC008E1606 /* CCZUHelperWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -19,8 +16,8 @@
 		455661E62F4DC9900043532C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0342EE1D1FC008E1606 /* WidgetKit.framework */; };
 		455661E72F4DC9900043532C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0362EE1D1FC008E1606 /* SwiftUI.framework */; };
 		455661F62F4DC9910043532C /* WatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 455661E52F4DC9900043532C /* WatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		458F2C5230515A3800EF9A30 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 458F2C5130515A3800EF9A30 /* CCZUKit */; };
-		458F2C5530515B8C00EF9A30 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 458F2C5430515B8C00EF9A30 /* CCZUKit */; };
+		458F2C5230515A3800EF9A30 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		458F2C5530515B8C00EF9A30 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 		459984542EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
 		459984552EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
 		459984562EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
@@ -253,10 +250,10 @@
 		4500C7642EDC539F0023FA7D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				458F2C5530515B8C00EF9A30 /* CCZUKit in Frameworks */,
+				458F2C5530515B8C00EF9A30 /* (null) in Frameworks */,
 				45A0E66F2F553FBD00CABD59 /* Supabase in Frameworks */,
 				45A6CC5A30DA6770006C1981 /* CCZUKit in Frameworks */,
-				458F2C5230515A3800EF9A30 /* CCZUKit in Frameworks */,
+				458F2C5230515A3800EF9A30 /* (null) in Frameworks */,
 				45A6CC8E30DAD1D8006C1981 /* CCZUKit in Frameworks */,
 				45A0E66B2F553FAE00CABD59 /* Realtime in Frameworks */,
 				45A0E6652F553FAE00CABD59 /* Auth in Frameworks */,
@@ -389,8 +386,6 @@
 				45A0E66E2F553FBD00CABD59 /* Supabase */,
 				45AF75B92F5923C000D59BFE /* Mantis */,
 				451AB6AD3015C1EE006E7AD9 /* Kingfisher */,
-				458F2C5130515A3800EF9A30 /* CCZUKit */,
-				458F2C5430515B8C00EF9A30 /* CCZUKit */,
 				45A6CC5930DA6770006C1981 /* CCZUKit */,
 				45A6CC6030DA68B8006C1981 /* CCZUKit */,
 				45A6CC8630DAD033006C1981 /* CCZUKit */,
@@ -1555,7 +1550,7 @@
 			repositoryURL = "https://github.com/RayanceKing/CCZUKit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.2.0;
+				minimumVersion = 1.1.7;
 			};
 		};
 		45ADB57C2F55388F0074995A /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
@@ -1581,19 +1576,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
-		};
-		451CC75330D153DA00713D10 /* CCZUKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = CCZUKit;
-		};
-		451CC75630D1547C00713D10 /* CCZUKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = CCZUKit;
-		};
-		451CC8E030D1581300713D10 /* CCZUKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 451CC8DF30D1581300713D10 /* XCRemoteSwiftPackageReference "CCZUKit" */;
-			productName = CCZUKit;
 		};
 		45A0E6642F553FAE00CABD59 /* Auth */ = {
 			isa = XCSwiftPackageProductDependency;
