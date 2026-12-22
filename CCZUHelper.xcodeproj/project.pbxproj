@@ -29,6 +29,8 @@
 		45A0E66F2F553FBD00CABD59 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E66E2F553FBD00CABD59 /* Supabase */; };
 		45A6CC5A30DA6770006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC5930DA6770006C1981 /* CCZUKit */; };
 		45A6CC6130DA68B8006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC6030DA68B8006C1981 /* CCZUKit */; };
+		45A6CC8730DAD033006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC8630DAD033006C1981 /* CCZUKit */; };
+		45A6CC8E30DAD1D8006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC8D30DAD1D8006C1981 /* CCZUKit */; };
 		45ADB57E2F55388F0074995A /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 45ADB57D2F55388F0074995A /* MarkdownUI */; };
 		45AF75BA2F5923C000D59BFE /* Mantis in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 45AF75B92F5923C000D59BFE /* Mantis */; };
 /* End PBXBuildFile section */
@@ -252,6 +254,7 @@
 				45A0E66F2F553FBD00CABD59 /* Supabase in Frameworks */,
 				45A6CC5A30DA6770006C1981 /* CCZUKit in Frameworks */,
 				458F2C5230515A3800EF9A30 /* CCZUKit in Frameworks */,
+				45A6CC8E30DAD1D8006C1981 /* CCZUKit in Frameworks */,
 				45A0E66B2F553FAE00CABD59 /* Realtime in Frameworks */,
 				45A0E6652F553FAE00CABD59 /* Auth in Frameworks */,
 				45A6CC6130DA68B8006C1981 /* CCZUKit in Frameworks */,
@@ -260,6 +263,7 @@
 				45A0E6672F553FAE00CABD59 /* Functions in Frameworks */,
 				4502F37C2F4D77DE00EE98BB /* StoreKit.framework in Frameworks */,
 				451AB6AE3015C1EE006E7AD9 /* Kingfisher in Frameworks */,
+				45A6CC8730DAD033006C1981 /* CCZUKit in Frameworks */,
 				45A0E66D2F553FAE00CABD59 /* Storage in Frameworks */,
 				45ADB57E2F55388F0074995A /* MarkdownUI in Frameworks */,
 			);
@@ -386,6 +390,8 @@
 				458F2C5430515B8C00EF9A30 /* CCZUKit */,
 				45A6CC5930DA6770006C1981 /* CCZUKit */,
 				45A6CC6030DA68B8006C1981 /* CCZUKit */,
+				45A6CC8630DAD033006C1981 /* CCZUKit */,
+				45A6CC8D30DAD1D8006C1981 /* CCZUKit */,
 			);
 			productName = CCZUHelper;
 			productReference = 4500C7672EDC539F0023FA7D /* CCZUHelper.app */;
@@ -588,7 +594,7 @@
 				45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */,
 				45AF75B82F5923C000D59BFE /* XCRemoteSwiftPackageReference "Mantis" */,
 				451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */,
-				45A6CC5F30DA68B8006C1981 /* XCLocalSwiftPackageReference "../CCZUKit" */,
+				45A6CC8C30DAD1D8006C1981 /* XCRemoteSwiftPackageReference "CCZUKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4500C7682EDC539F0023FA7D /* Products */;
@@ -868,7 +874,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -909,7 +915,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -942,7 +948,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -983,7 +989,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1119,7 +1125,7 @@
 				CODE_SIGN_ENTITLEMENTS = "CCZUHelperLite Watch App/CCZUHelperLite Watch AppDebug.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1130,7 +1136,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1155,7 +1161,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "CCZUHelperLite Watch App/CCZUHelperLite Watch App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1166,7 +1172,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1288,7 +1294,7 @@
 				CODE_SIGN_ENTITLEMENTS = CCZUHelperWidgetExtension.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1309,7 +1315,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal.Widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1335,7 +1341,7 @@
 				CODE_SIGN_ENTITLEMENTS = CCZUHelperWidgetExtension.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1356,7 +1362,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal.Widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1382,7 +1388,7 @@
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/WatchWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
@@ -1394,7 +1400,7 @@
 					"@executable_path/../../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal.watchkitapp.WatchWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1416,7 +1422,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/WatchWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 27;
+				CURRENT_PROJECT_VERSION = 30;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
@@ -1428,7 +1434,7 @@
 					"@executable_path/../../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.stuwang.edupal.watchkitapp.WatchWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1521,13 +1527,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		45A6CC5F30DA68B8006C1981 /* XCLocalSwiftPackageReference "../CCZUKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../CCZUKit;
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
 		451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -1547,6 +1546,14 @@
 			traits = (
 				OpenTelemetry,
 			);
+		};
+		45A6CC8C30DAD1D8006C1981 /* XCRemoteSwiftPackageReference "CCZUKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RayanceKing/CCZUKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.0;
+			};
 		};
 		45ADB57C2F55388F0074995A /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -1616,6 +1623,15 @@
 		};
 		45A6CC6030DA68B8006C1981 /* CCZUKit */ = {
 			isa = XCSwiftPackageProductDependency;
+			productName = CCZUKit;
+		};
+		45A6CC8630DAD033006C1981 /* CCZUKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CCZUKit;
+		};
+		45A6CC8D30DAD1D8006C1981 /* CCZUKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 45A6CC8C30DAD1D8006C1981 /* XCRemoteSwiftPackageReference "CCZUKit" */;
 			productName = CCZUKit;
 		};
 		45ADB57D2F55388F0074995A /* MarkdownUI */ = {

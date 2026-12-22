@@ -161,15 +161,16 @@ struct ServicesView: View {
                 FitnessTestScoreView()
                     .environment(settings)
             }
-            .sheet(isPresented: $showLibrarySeat) {
-                LibrarySeatView()
-                    .environment(settings)
-            }
             #if canImport(UIKit)
             .sheet(item: $selectedURLWrapper) { wrapper in
                 SafariView(url: wrapper.url)
             }
             #endif
+            .navigationDestination(isPresented: $showLibrarySeat) {
+                LibrarySeatView()
+                    .environment(settings)
+                    .environment(\.serviceEmbeddedNavigation, true)
+            }
             .onReceive(NotificationCenter.default.publisher(for: Notification.Name("IntentPresentGradeQuery"))) { _ in
                 showGradeQuery = true
             }

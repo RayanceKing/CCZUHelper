@@ -1,6 +1,15 @@
 {
-  "originHash" : "9ac1bf7f7d232bfa30e8120d3702d781b152b5e5775950ff50a4fc1242e0238f",
+  "originHash" : "6e4ce59c5af8827e659aba60bb474e78fb19c84cd43c80dd365726355d4fd762",
   "pins" : [
+    {
+      "identity" : "cczukit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RayanceKing/CCZUKit",
+      "state" : {
+        "revision" : "02098cf6231254011f235fb0ffcea765cec4844a",
+        "version" : "1.2.0"
+      }
+    },
     {
       "identity" : "kingfisher",
       "kind" : "remoteSourceControl",

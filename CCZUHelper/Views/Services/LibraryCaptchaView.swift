@@ -107,7 +107,10 @@ struct LibraryCaptchaView: View {
                             .foregroundStyle(.secondary)
                     }
                 } else if usingSuggestion, let confidence = suggestionConfidence {
-                    Text("library.seat.captcha.auto_filled".localized(with: confidence))
+                    let formattedConfidence = (Double(confidence) / 100)
+                        .formatted(.percent.precision(.fractionLength(0)))
+                    Text("library.seat.captcha.auto_filled".localized
+                        .replacingOccurrences(of: "%@", with: formattedConfidence))
                         .font(.caption2)
                         .foregroundStyle(.orange)
                         .multilineTextAlignment(.center)
