@@ -117,6 +117,53 @@ struct NotificationSettingsView: View {
                     }
                 }
             }
+
+            Section("settings.library_seat_notification".localized) {
+                Toggle(isOn: Binding(
+                    get: { settings.enableLibrarySeatStartReminder },
+                    set: { newValue in
+                        if newValue {
+                            Task {
+                                let granted = (try? await UNUserNotificationCenter.current()
+                                    .requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+                                await MainActor.run { settings.enableLibrarySeatStartReminder = granted }
+                            }
+                        } else {
+                            settings.enableLibrarySeatStartReminder = false
+                        }
+                    }
+                )) {
+                    Label("settings.enable_library_seat_start_reminder".localized, systemImage: "calendar")
+                }
+
+                Toggle(isOn: Binding(
+                    get: { settings.enableLibrarySeatEndReminder },
+                    set: { newValue in
+                        if newValue {
+                            Task {
+                                let granted = (try? await UNUserNotificationCenter.current()
+                                    .requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+                                await MainActor.run { settings.enableLibrarySeatEndReminder = granted }
+                            }
+                        } else {
+                            settings.enableLibrarySeatEndReminder = false
+                        }
+                    }
+                )) {
+                    Label("settings.enable_library_seat_end_reminder".localized, systemImage: "bell.badge")
+                }
+
+                if settings.enableLibrarySeatStartReminder || settings.enableLibrarySeatEndReminder {
+                    Picker("settings.notification_time".localized, selection: Binding(
+                        get: { settings.librarySeatReminderTime },
+                        set: { settings.librarySeatReminderTime = $0 }
+                    )) {
+                        ForEach(AppSettings.NotificationTime.allCases, id: \.rawValue) { time in
+                            Text(time.displayName).tag(time)
+                        }
+                    }
+                }
+            }
         }
         .navigationTitle("settings.notification_settings".localized)
         #if os(iOS)
@@ -136,6 +183,15 @@ struct NotificationSettingsView: View {
         }
         .onChange(of: settings.examNotificationTime) { oldValue, newValue in
             handleExamNotificationTimeChange()
+        }
+        .onChange(of: settings.enableLibrarySeatStartReminder) { _, _ in
+            handleLibrarySeatReminderChange()
+        }
+        .onChange(of: settings.enableLibrarySeatEndReminder) { _, _ in
+            handleLibrarySeatReminderChange()
+        }
+        .onChange(of: settings.librarySeatReminderTime) { _, _ in
+            handleLibrarySeatReminderChange()
         }
         .onChange(of: settings.enableLiveActivity) { oldValue, newValue in
             handleLiveActivityToggle(newValue)
@@ -169,6 +225,15 @@ struct NotificationSettingsView: View {
             if !enabled {
                 await NotificationHelper.removeAllExamNotifications()
             }
+        }
+    }
+
+    private func handleLibrarySeatReminderChange() {
+        Task {
+            await NotificationHelper.scheduleLibrarySeatNotifications(
+                reservations: NotificationHelper.cachedLibrarySeatReservations(),
+                settings: settings
+            )
         }
     }
 

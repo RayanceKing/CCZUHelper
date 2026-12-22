@@ -6,6 +6,9 @@
 //
 import Foundation
 import UserNotifications
+#if canImport(CCZUKit)
+import CCZUKit
+#endif
 #if os(iOS)
 import UIKit
 #endif
@@ -337,5 +340,120 @@ enum NotificationHelper {
             .map { $0.identifier }
         center.removePendingNotificationRequests(withIdentifiers: courseNotificationIds)
         center.removeDeliveredNotifications(withIdentifiers: courseNotificationIds)
+    }
+
+    // MARK: - 图书馆选座提醒
+    static let librarySeatNotificationPrefix = "library_seat_"
+    private static let librarySeatStartNotificationPrefix = "library_seat_start_"
+    private static let librarySeatEndNotificationPrefix = "library_seat_end_"
+    private static let librarySeatReservationsCacheKey = "librarySeatReservationsCache"
+
+    /// 缓存当前账号的预约记录，供通知设置页重新安排提醒使用。
+    static func cacheLibrarySeatReservations(_ reservations: [LibraryReservation]) {
+        guard let data = try? JSONEncoder().encode(reservations) else { return }
+        UserDefaults.standard.set(data, forKey: librarySeatReservationsCacheKey)
+    }
+
+    static func cachedLibrarySeatReservations() -> [LibraryReservation] {
+        guard let data = UserDefaults.standard.data(forKey: librarySeatReservationsCacheKey) else { return [] }
+        return (try? JSONDecoder().decode([LibraryReservation].self, from: data)) ?? []
+    }
+
+    static func clearLibrarySeatReservationsCache() {
+        UserDefaults.standard.removeObject(forKey: librarySeatReservationsCacheKey)
+    }
+
+    /// 根据设置重新安排全部选座提醒：先清空旧的，再按当前预约和开关重排。
+    static func scheduleLibrarySeatNotifications(
+        reservations: [LibraryReservation],
+        settings: AppSettings
+    ) async {
+        await removeAllLibrarySeatNotifications()
+        guard settings.enableLibrarySeatStartReminder || settings.enableLibrarySeatEndReminder else { return }
+
+        let advance = TimeInterval(settings.librarySeatReminderTime.rawValue * 60)
+        let now = Date()
+        for reservation in reservations {
+            let state = reservation.status?.uppercased() ?? ""
+            // 已结束的记录不再提醒
+            if ["COMPLETE", "STOP", "CANCEL", "CANCELLED"].contains(state) { continue }
+            guard let start = librarySeatDate(date: reservation.onDate, time: reservation.begin),
+                  let end = librarySeatDate(date: reservation.onDate, time: reservation.end) else { continue }
+            let location = reservation.location ?? "library.seat.title".localized
+
+            if settings.enableLibrarySeatStartReminder {
+                let fireDate = start.addingTimeInterval(-advance)
+                if fireDate > now {
+                    await scheduleLibrarySeatNotification(
+                        id: librarySeatStartNotificationPrefix + String(reservation.id),
+                        title: "library.seat.notification.title".localized,
+                        body: "library.seat.notification.start.body".localized(with: location, reservation.begin ?? ""),
+                        triggerDate: fireDate
+                    )
+                }
+            }
+            if settings.enableLibrarySeatEndReminder {
+                let fireDate = end.addingTimeInterval(-advance)
+                if fireDate > now {
+                    await scheduleLibrarySeatNotification(
+                        id: librarySeatEndNotificationPrefix + String(reservation.id),
+                        title: "library.seat.notification.title".localized,
+                        body: "library.seat.notification.end.body".localized(with: location, reservation.end ?? ""),
+                        triggerDate: fireDate
+                    )
+                }
+            }
+        }
+    }
+
+    private static func scheduleLibrarySeatNotification(
+        id: String,
+        title: String,
+        body: String,
+        triggerDate: Date
+    ) async {
+        guard triggerDate > Date() else { return }
+        await removeExistingNotifications(with: id)
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        if #available(iOS 15.0, *) { content.interruptionLevel = .timeSensitive }
+        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: triggerDate)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+        let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
+        try? await UNUserNotificationCenter.current().add(request)
+    }
+
+    /// 解析座位系统返回日期时间：`2026-12-22` + `09:18`。
+    private static func librarySeatDate(date: String, time: String?) -> Date? {
+        guard let time, !time.isEmpty else { return nil }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd HH:mm"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = .current
+        return formatter.date(from: "\(date) \(time)")
+    }
+
+    /// 清除所有选座提醒（关闭开关 / 退出登录时调用）。
+    static func removeAllLibrarySeatNotifications() async {
+        let center = UNUserNotificationCenter.current()
+        let pending = await center.pendingNotificationRequests()
+        let ids = pending
+            .map(\.identifier)
+            .filter { $0.hasPrefix(librarySeatNotificationPrefix) }
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
+    }
+
+    /// 取消某条预约时移除其对应提醒。
+    static func removeLibrarySeatNotifications(reservationID: Int) async {
+        let ids = [
+            librarySeatStartNotificationPrefix + String(reservationID),
+            librarySeatEndNotificationPrefix + String(reservationID)
+        ]
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
     }
 }

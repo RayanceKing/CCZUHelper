@@ -244,7 +244,11 @@ struct CreditDistributionRow: View {
                 Text(String(format: "training_plan.credits_format".localized, credits))
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                Text("(\(percentage, format: .percent.precision(.fractionLength(1))))")
+                HStack(spacing: 0) {
+                    Text(verbatim: "(")
+                    Text(percentage, format: .percent.precision(.fractionLength(1)))
+                    Text(verbatim: ")")
+                }
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

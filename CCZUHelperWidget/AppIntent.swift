@@ -56,6 +56,7 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
 struct ManualRefreshWidgetIntent: AppIntent {
     static var title: LocalizedStringResource { "widget.intent.manual_refresh.title" }
     static var description = IntentDescription("widget.intent.manual_refresh.description")
+    static var isDiscoverable: Bool { false }
 
     func perform() async throws -> some IntentResult {
         WidgetCenter.shared.reloadTimelines(ofKind: "CCZUHelperWidget")
