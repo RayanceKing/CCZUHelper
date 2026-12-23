@@ -315,9 +315,7 @@ struct RegistrationProfileSetupView: View {
 
 #if canImport(CCZUKit)
     private func fetchUserInfoFromTeachingSystem() async throws -> UserBasicInfo {
-        let response = try await settings.performJwqywxOperation { app in
-            try await app.getStudentBasicInfo()
-        }
+        let response = try await settings.fetchStudentBasicInfo()
         guard let basicInfo = response.message.first else {
             throw NSError(domain: "edu.cczu", code: -1, userInfo: [NSLocalizedDescriptionKey: "registration.profile.error.no_edu_info".localized])
         }

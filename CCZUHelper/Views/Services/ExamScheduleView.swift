@@ -244,9 +244,7 @@ struct ExamScheduleView: View {
         }
         
         do {
-            let examArrangements = try await settings.performJwqywxOperation { app in
-                try await app.getExamArrangements()
-            }
+            let examArrangements = try await settings.fetchExamArrangements()
 
             await MainActor.run {
                 // 转换为本地数据模型

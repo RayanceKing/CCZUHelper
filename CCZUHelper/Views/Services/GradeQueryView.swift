@@ -177,9 +177,7 @@ struct GradeQueryView: View {
         }
         
         do {
-            let gradesResponse = try await settings.performJwqywxOperation { app in
-                try await app.getGrades()
-            }
+            let gradesResponse = try await settings.fetchGrades()
 
             await MainActor.run {
                 // 转换为本地数据模型

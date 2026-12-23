@@ -1,22 +1,22 @@
 {
-  "originHash" : "6e4ce59c5af8827e659aba60bb474e78fb19c84cd43c80dd365726355d4fd762",
+  "originHash" : "1c627086c8b05ac5d1c6585c14cf2c84d2d7cc34ddadee2b1b3b79d44f09cb02",
   "pins" : [
     {
       "identity" : "cczukit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RayanceKing/CCZUKit",
       "state" : {
-        "revision" : "02098cf6231254011f235fb0ffcea765cec4844a",
-        "version" : "1.2.0"
+        "revision" : "edc6dd6189ce88c4c319b954835e05f77ff50840",
+        "version" : "1.3.1"
       }
     },
     {
       "identity" : "kingfisher",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/onevcat/Kingfisher",
+      "location" : "https://github.com/RayanceKing/Kingfisher",
       "state" : {
-        "revision" : "46e639b1ad2e1ae04ed546aded9193994bc33eae",
-        "version" : "8.17.1"
+        "revision" : "a1be68c1aea946fb6f95f12f6726fadc45a26c50",
+        "version" : "8.17.2"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RayanceKing/Mantis",
       "state" : {
-        "revision" : "88d8f64bd95f3e6859fb28ac2ea56de7b92a5167",
-        "version" : "3.1.1"
+        "branch" : "release-v4.0.0",
+        "revision" : "3d504a7a7d63f0412610c512cd03a638dcd5bfca"
       }
     },
     {
@@ -35,15 +35,6 @@
       "state" : {
         "revision" : "2849f5323265386e200484b0d0f896e73c3411b9",
         "version" : "6.0.1"
-      }
-    },
-    {
-      "identity" : "opentelemetry-swift-core",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/open-telemetry/opentelemetry-swift-core.git",
-      "state" : {
-        "revision" : "c6fcee77cfc21ba400366f12475217c7b6e1d605",
-        "version" : "2.6.0"
       }
     },
     {
@@ -65,21 +56,12 @@
       }
     },
     {
-      "identity" : "swift-atomics",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-atomics.git",
-      "state" : {
-        "revision" : "0442cb5a3f98ab802acb777929fdb446bda11a34",
-        "version" : "1.3.1"
-      }
-    },
-    {
       "identity" : "swift-clocks",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-clocks",
       "state" : {
-        "revision" : "82440fa0a8b1c381a6d1e8e0fc7bbba53ec63204",
-        "version" : "1.1.1"
+        "revision" : "73807e1965e3c35519a993eaeb01cee0c4c5dfa8",
+        "version" : "1.1.2"
       }
     },
     {
@@ -105,8 +87,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-crypto.git",
       "state" : {
-        "revision" : "b0b1963823fe828065ef49c09c8c9489f43cf7be",
-        "version" : "5.2.0"
+        "revision" : "df01f95c89b1e93435419ed15ffd51c9d98293db",
+        "version" : "5.4.0"
       }
     },
     {
@@ -114,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-http-types.git",
       "state" : {
-        "revision" : "bff4b6903cdc99dda49649dd52f46c11cfd3ed50",
-        "version" : "1.8.0"
+        "revision" : "622ede3abceeb0e842ff67f711a945042e6b911f",
+        "version" : "1.9.0"
       }
     },
     {

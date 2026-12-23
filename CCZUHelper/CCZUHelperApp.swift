@@ -383,6 +383,7 @@ struct CCZUHelperApp: App {
 
         Task { @MainActor in
             ElectricityManager.shared.setupScheduledUpdate(with: appSettings)
+            CardBalanceReminderMonitor.shared.start(with: appSettings)
         }
 
         Task.detached(priority: .utility) { [container] in

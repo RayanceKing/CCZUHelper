@@ -19,6 +19,7 @@ struct LoginView: View {
     
     @State private var username = ""
     @State private var password = ""
+    @State private var loginMethod: TeachingLoginMethod = .jwqywx
     @State private var isLoading = false
     @State private var showError = false
     @State private var errorMessage = ""
@@ -47,6 +48,15 @@ struct LoginView: View {
                 .frame(maxWidth: .infinity)
 
                 VStack(spacing: 12) {
+                    Picker("login.method.title".localized, selection: $loginMethod) {
+                        ForEach(TeachingLoginMethod.allCases) { method in
+                            Text(method.displayName).tag(method)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .disabled(isLoading)
+
                     TextField("login.username.placeholder".localized, text: $username)
                         .textContentType(.username)
                         .textFieldStyle(.roundedBorder)
@@ -79,7 +89,7 @@ struct LoginView: View {
                 .buttonBorderShape(.automatic)
                 .disabled(!canLogin || isLoading)
 
-                Text("login.hint".localized)
+                Text((loginMethod == .sso ? "login.method.sso_hint" : "login.hint").localized)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -109,6 +119,7 @@ struct LoginView: View {
                 if showSystemClosedAlert { TeachingErrorBanner(message: monitor.unavailableReason) }
             }
             .onAppear {
+                loginMethod = settings.teachingLoginMethod
                 print("✅ LoginView appeared on macOS")
             }
         }
@@ -133,6 +144,17 @@ struct LoginView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .listRowBackground(Color.clear)
+
+                Section {
+                    Picker("login.method.title".localized, selection: $loginMethod) {
+                        ForEach(TeachingLoginMethod.allCases) { method in
+                            Text(method.displayName).tag(method)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .disabled(isLoading)
+                    .accessibilityLabel("login.method.title".localized)
+                }
 
                 Section {
                     TextField("login.username.placeholder".localized, text: $username)
@@ -196,7 +218,7 @@ struct LoginView: View {
                         }
                         
                         VStack(alignment: .center, spacing: 0) {
-                            Text("login.hint".localized)
+                            Text((loginMethod == .sso ? "login.method.sso_hint" : "login.hint").localized)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.center)
@@ -227,6 +249,7 @@ struct LoginView: View {
                 if showSystemClosedAlert { TeachingErrorBanner(message: monitor.unavailableReason) }
             }
             .onAppear {
+                loginMethod = settings.teachingLoginMethod
                 print("✅ LoginView appeared on iOS")
             }
         }
@@ -259,35 +282,27 @@ struct LoginView: View {
         
         Task {
             do {
-                // 使用 CCZUKit 进行登录（移除SSO方式）
-                // Keep the current session until these credentials are verified.
-                let client = DefaultHTTPClient(username: username, password: password)
-                let app = JwqywxApplication(client: client)
-
-                _ = try await app.login()
-                let userInfoResponse = try await app.getStudentBasicInfo()
-                let realName = userInfoResponse.message.first?.name
-                
-                await MainActor.run {
-                    // 同步账号到iCloud Keychain（启用跨设备同步）
-                    let syncSuccess = AccountSyncManager.syncAccountToiCloud(
-                        username: username,
-                        password: password
-                    )
-                    
-                    if syncSuccess {
-                        print("✅ Account synced to iCloud successfully")
-                    } else {
-                        print("⚠️ Failed to sync to iCloud, using local storage only")
+                if loginMethod == .sso {
+                    // 统一身份认证（SSO）登录，数据经 WebVPN 教务系统读取
+                    let client = DefaultHTTPClient(username: username, password: password)
+                    _ = try await client.ssoUniversalLogin()
+                    let userInfoResponse = try? await client.getWebVPNStudentBasicInfo()
+                    let realName = userInfoResponse?.message.first?.name
+                    await MainActor.run {
+                        completeLogin(realName: realName, ssoClient: client, jwqywxApp: nil)
                     }
-                    
-                    settings.acceptTeachingLogin(app, username: username)
-                    settings.isLoggedIn = true
-                    settings.username = username
-                    // 使用真实姓名作为显示名称，如果获取失败则使用学号
-                    settings.userDisplayName = realName ?? username
-                    isLoading = false
-                    dismiss()
+                } else {
+                    // 教务企业微信登录
+                    // Keep the current session until these credentials are verified.
+                    let client = DefaultHTTPClient(username: username, password: password)
+                    let app = JwqywxApplication(client: client)
+
+                    _ = try await app.login()
+                    let userInfoResponse = try await app.getStudentBasicInfo()
+                    let realName = userInfoResponse.message.first?.name
+                    await MainActor.run {
+                        completeLogin(realName: realName, ssoClient: nil, jwqywxApp: app)
+                    }
                 }
             } catch {
                 await MainActor.run {
@@ -303,6 +318,33 @@ struct LoginView: View {
         }
     }
     
+    /// 完成登录：同步账号、写入会话并关闭登录页
+    private func completeLogin(realName: String?, ssoClient: DefaultHTTPClient?, jwqywxApp: JwqywxApplication?) {
+        // 同步账号到iCloud Keychain（启用跨设备同步）
+        let syncSuccess = AccountSyncManager.syncAccountToiCloud(
+            username: username,
+            password: password
+        )
+
+        if syncSuccess {
+            print("✅ Account synced to iCloud successfully")
+        } else {
+            print("⚠️ Failed to sync to iCloud, using local storage only")
+        }
+
+        if let ssoClient {
+            settings.acceptSSOLogin(ssoClient, username: username)
+        } else if let jwqywxApp {
+            settings.acceptTeachingLogin(jwqywxApp, username: username)
+        }
+        settings.isLoggedIn = true
+        settings.username = username
+        // 使用真实姓名作为显示名称，如果获取失败则使用学号
+        settings.userDisplayName = realName ?? username
+        isLoading = false
+        dismiss()
+    }
+
     /// 处理测试账户登录
     private func handleTestAccountLogin() {
         isLoading = true

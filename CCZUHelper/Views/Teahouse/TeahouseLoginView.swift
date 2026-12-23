@@ -719,9 +719,7 @@ struct TeahouseLoginView: View {
         
         // 第四步：从教务系统获取信息
         do {
-            let response = try await settings.performJwqywxOperation { app in
-                try await app.getStudentBasicInfo()
-            }
+            let response = try await settings.fetchStudentBasicInfo()
             guard let basic = response.message.first else {
                 authViewModel.errorMessage = "registration.profile.error.no_edu_info".localized
                 return false

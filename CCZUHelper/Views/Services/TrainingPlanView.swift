@@ -160,32 +160,51 @@ struct TrainingPlanView: View {
                 #endif
             }
         }
-        .onAppear {
-            if planData == nil {
-                Task { await loadTrainingPlan() }
-            }
+        .task {
+            await loadCachedThenRefresh()
         }
     }
     
     // MARK: - Private Methods
+
+    /// 优先展示本地缓存，再后台静默刷新
+    private func loadCachedThenRefresh() async {
+        if planData == nil,
+           let cached = TrainingPlanDiskCache.load(studentNumber: settings.username ?? "") {
+            apply(cached)
+        }
+        await loadTrainingPlan()
+    }
     
     private func loadTrainingPlan() async {
-        isLoading = true
+        let hasData = planData != nil
+        if !hasData {
+            isLoading = true
+        }
         errorMessage = nil
         
         do {
             let plan = try await settings.performJwqywxOperation { app in
                 try await app.getTrainingPlan(forceRefresh: true)
             }
-            self.planData = plan
-            if let firstSemester = plan.coursesBySemester.keys.sorted().first {
-                self.selectedSemester = firstSemester
-            }
+            apply(plan)
             isLoading = false
         } catch {
-            self.errorMessage = TeachingErrorPresentation.message(for: error)
             isLoading = false
+            if error is CancellationError { return }
+            self.errorMessage = TeachingErrorPresentation.message(for: error)
             print("TrainingPlan error: \(error)")
+        }
+    }
+
+    private func apply(_ plan: TrainingPlan) {
+        self.planData = plan
+        let semesters = plan.coursesBySemester.keys.sorted()
+        if !semesters.contains(selectedSemester) {
+            self.selectedSemester = semesters.first ?? 1
+        }
+        if let studentNumber = settings.username {
+            TrainingPlanDiskCache.save(plan, studentNumber: studentNumber)
         }
     }
 
@@ -194,8 +213,12 @@ struct TrainingPlanView: View {
         if let app = settings.jwqywxApplication {
             app.clearTrainingPlanCache()
             app.deleteTrainingPlanDiskCache()
-            Task { await loadTrainingPlan() }
         }
+        if let studentNumber = settings.username {
+            TrainingPlanDiskCache.remove(studentNumber: studentNumber)
+        }
+        planData = nil
+        Task { await loadTrainingPlan() }
 #endif
     }
     

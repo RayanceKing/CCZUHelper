@@ -286,30 +286,17 @@ struct LibrarySeatAccountSettingsSheet: View {
                         Button(role: .close) {
                             dismiss()
                         }
-                        .tint(closeButtonTint)
                     } else {
                         Button {
                             dismiss()
                         } label: {
                             Image(systemName: "xmark")
                         }
-                        .tint(closeButtonTint)
                         .accessibilityLabel("common.close".localized)
                     }
                 }
             }
         }
-    }
-
-    /// 关闭按钮使用随明暗模式变化的中性灰玻璃，避免强调色或高对比纯白/纯黑。
-    private var closeButtonTint: Color {
-        #if os(iOS)
-        Color(uiColor: .systemGray4)
-        #elseif os(macOS)
-        Color(nsColor: .systemGray)
-        #else
-        Color.secondary
-        #endif
     }
 
 }

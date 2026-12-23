@@ -623,12 +623,7 @@ struct ImportScheduleView: View {
         
         Task {
             do {
-                let scheduleData = try await settings.performJwqywxOperation { app in
-                    try await app.getCurrentClassSchedule()
-                }
-
-                // 解析课表
-                let parsedCourses = CalendarParser.parseWeekMatrix(scheduleData)
+                let parsedCourses = try await settings.fetchParsedSchedule()
                 logParsedCourses(parsedCourses)
                 
                 // 使用CourseTimeCalculator处理课程时间
@@ -685,6 +680,7 @@ struct ImportScheduleView: View {
                     dismiss()
                 }
             } catch {
+                print("[ImportSchedule] 从教务系统导入失败: \(error)")
                 await MainActor.run {
                     isLoading = false
                     
@@ -692,6 +688,7 @@ struct ImportScheduleView: View {
                     triggerErrorHaptic()
                     
                     errorMessage = TeachingErrorPresentation.message(for: error)
+                        ?? "error.network_failed".localized
 
                     showError = true
                 }
