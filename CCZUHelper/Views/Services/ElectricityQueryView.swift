@@ -15,7 +15,9 @@ struct ElectricityQueryView: View {
     @Environment(\.serviceEmbeddedNavigation) private var serviceEmbeddedNavigation
     @Environment(AppSettings.self) private var settings
     @State private var manager = ElectricityManager.shared
+    @State private var campusCardSession = ElectricityCampusCardSession.shared
     @State private var showAddSheet = false
+    @State private var showLoginSheet = false
     
     var body: some View {
         NavigationStack {
@@ -43,18 +45,41 @@ struct ElectricityQueryView: View {
                 
                 ToolbarItem(placement: .primaryAction) {
                     Button {
-                        showAddSheet = true
+                        openAddSheet()
                     } label: {
                         Image(systemName: "plus")
+                    }
+                }
+
+                ToolbarItem(placement: .secondaryAction) {
+                    Button {
+                        showLoginSheet = true
+                    } label: {
+                        Label("electricity.login_button".localized, systemImage: "person.crop.circle")
                     }
                 }
             }
             .sheet(isPresented: $showAddSheet) {
                 AddElectricityConfigView()
+            }
+            .sheet(isPresented: $showLoginSheet, onDismiss: {
+                guard campusCardSession.hasSavedCredentials else { return }
+                Task { await refreshAllConfigs() }
+            }) {
+                ElectricityLoginView()
                     .environment(settings)
             }
             .task {
-                await refreshAllConfigs()
+                if campusCardSession.hasSavedCredentials {
+                    do {
+                        try await campusCardSession.ensureLogin()
+                        await refreshAllConfigs()
+                    } catch {
+                        showLoginSheet = true
+                    }
+                } else {
+                    showLoginSheet = true
+                }
             }
         }
     }
@@ -67,56 +92,44 @@ struct ElectricityQueryView: View {
         } description: {
             Text("electricity.empty_desc".localized)
         } actions: {
-            Button("electricity.add_config".localized) {
-                showAddSheet = true
-            }
+            Button("electricity.add_config".localized, action: openAddSheet)
         }
     }
-    
-    // MARK: - 配置列表
-    
+
+    private func openAddSheet() {
+        if campusCardSession.hasSavedCredentials {
+            showAddSheet = true
+        } else {
+            showLoginSheet = true
+        }
+    }
+
+    private func refreshAllConfigs() async {
+        guard !manager.configs.isEmpty else { return }
+
+        for config in manager.configs {
+            await queryElectricity(for: config)
+        }
+    }
+
+    private func queryElectricity(for config: ElectricityConfig) async {
+        do {
+            if let balance = try await campusCardSession.queryElectricity(for: config) {
+                manager.addRecord(for: config.id, balance: balance)
+            }
+        } catch {
+            print("查询电费失败: \(error)")
+        }
+    }
+
     private var configListView: some View {
         ScrollView {
             LazyVStack(spacing: 16) {
                 ForEach(manager.configs) { config in
                     ElectricityCard(config: config)
-                        .environment(settings)
                 }
             }
             .padding()
-        }
-    }
-    
-    // MARK: - 刷新所有配置
-    
-    private func refreshAllConfigs() async {
-        guard !manager.configs.isEmpty else { return }
-        
-        for config in manager.configs {
-            await queryElectricity(for: config)
-        }
-    }
-    
-    private func queryElectricity(for config: ElectricityConfig) async {
-        guard let username = settings.username,
-              let password = KeychainHelper.read(service: KeychainServices.localKeychain, account: username) else {
-            return
-        }
-        
-        do {
-            let area = ElectricityArea(area: config.areaName, areaname: config.areaName, aid: config.areaId)
-            let building = Building(building: config.buildingName, buildingid: config.buildingId)
-            
-            let client = DefaultHTTPClient(username: username, password: password)
-            let app = JwqywxApplication(client: client)
-            let response = try await app.queryElectricity(area: area, building: building, roomId: config.roomId)
-            
-            // 解析电量
-            if let balance = ElectricityMessageParser.parseBalance(from: response.errmsg) {
-                manager.addRecord(for: config.id, balance: balance)
-            }
-        } catch {
-            print("查询电费失败: \(error)")
         }
     }
 }
@@ -124,8 +137,8 @@ struct ElectricityQueryView: View {
 /// 电费卡片
 struct ElectricityCard: View {
     let config: ElectricityConfig
-    @Environment(AppSettings.self) private var settings
     @State private var manager = ElectricityManager.shared
+    @State private var campusCardSession = ElectricityCampusCardSession.shared
     @State private var isRefreshing = false
     @State private var showDeleteAlert = false
     
@@ -195,23 +208,11 @@ struct ElectricityCard: View {
     
     // 刷新电量
     private func refreshElectricity() async {
-        guard let username = settings.username,
-              let password = KeychainHelper.read(service: KeychainServices.localKeychain, account: username) else {
-            return
-        }
-        
         isRefreshing = true
         defer { isRefreshing = false }
         
         do {
-            let area = ElectricityArea(area: config.areaName, areaname: config.areaName, aid: config.areaId)
-            let building = Building(building: config.buildingName, buildingid: config.buildingId)
-            
-            let client = DefaultHTTPClient(username: username, password: password)
-            let app = JwqywxApplication(client: client)
-            let response = try await app.queryElectricity(area: area, building: building, roomId: config.roomId)
-            
-            if let balance = ElectricityMessageParser.parseBalance(from: response.errmsg) {
+            if let balance = try await campusCardSession.queryElectricity(for: config) {
                 manager.addRecord(for: config.id, balance: balance)
             }
         } catch {
@@ -343,29 +344,37 @@ private struct ElectricityLastUpdateRow: View {
 /// 添加电费配置视图
 struct AddElectricityConfigView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(AppSettings.self) private var settings
     @State private var manager = ElectricityManager.shared
+    @State private var campusCardSession = ElectricityCampusCardSession.shared
     
     @State private var selectedAreaIndex: Int?
     @State private var selectedBuildingIndex: Int?
-    @State private var roomId: String = ""
+    @State private var selectedRoomIndex: Int?
     @State private var displayName: String = ""
+    @State private var isDisplayNameCustomized = false
     
-    @State private var areas: [ElectricityArea] = []
-    @State private var buildings: [Building] = []
+    @State private var areas: [CampusFeeOption] = []
+    @State private var buildings: [CampusFeeOption] = []
+    @State private var rooms: [CampusFeeOption] = []
     
     @State private var isLoadingAreas = false
     @State private var isLoadingBuildings = false
+    @State private var isLoadingRooms = false
     @State private var errorMessage: String?
     
-    private var selectedArea: ElectricityArea? {
+    private var selectedArea: CampusFeeOption? {
         guard let index = selectedAreaIndex, areas.indices.contains(index) else { return nil }
         return areas[index]
     }
     
-    private var selectedBuilding: Building? {
+    private var selectedBuilding: CampusFeeOption? {
         guard let index = selectedBuildingIndex, buildings.indices.contains(index) else { return nil }
         return buildings[index]
+    }
+
+    private var selectedRoom: CampusFeeOption? {
+        guard let index = selectedRoomIndex, rooms.indices.contains(index) else { return nil }
+        return rooms[index]
     }
     
     var body: some View {
@@ -377,17 +386,17 @@ struct AddElectricityConfigView: View {
                     } else {
                         Picker("electricity.area".localized, selection: $selectedAreaIndex) {
                             Text("electricity.please_select".localized).tag(nil as Int?)
-                            ForEach(Array(areas.enumerated()), id: \.element.aid) { index, area in
-                                Text(area.areaname).tag(index as Int?)
+                            ForEach(Array(areas.enumerated()), id: \.element.value) { index, area in
+                                Text(area.name).tag(index as Int?)
                             }
                         }
                         .onChange(of: selectedAreaIndex) { _, newValue in
+                            selectedBuildingIndex = nil
+                            selectedRoomIndex = nil
+                            buildings = []
+                            rooms = []
                             if newValue != nil {
-                                selectedBuildingIndex = nil
-                                buildings = []
-                                Task {
-                                    await loadBuildings()
-                                }
+                                Task { await loadBuildings() }
                             }
                         }
                     }
@@ -400,8 +409,15 @@ struct AddElectricityConfigView: View {
                         } else {
                             Picker("electricity.building".localized, selection: $selectedBuildingIndex) {
                                 Text("electricity.please_select".localized).tag(nil as Int?)
-                                ForEach(Array(buildings.enumerated()), id: \.element.buildingid) { index, building in
-                                    Text(building.building).tag(index as Int?)
+                                ForEach(Array(buildings.enumerated()), id: \.element.value) { index, building in
+                                    Text(building.name).tag(index as Int?)
+                                }
+                            }
+                            .onChange(of: selectedBuildingIndex) { _, newValue in
+                                selectedRoomIndex = nil
+                                rooms = []
+                                if newValue != nil {
+                                    Task { await loadRooms() }
                                 }
                             }
                         }
@@ -410,12 +426,25 @@ struct AddElectricityConfigView: View {
                 
                 if selectedBuilding != nil {
                     Section("electricity.room_info".localized) {
-                        TextField("electricity.room_id".localized, text: $roomId)
-                            #if os(iOS) || os(tvOS) || os(visionOS)
-                            .keyboardType(.default)
-                            #endif
+                        if isLoadingRooms {
+                            ProgressView()
+                        } else {
+                            Picker("electricity.room_id".localized, selection: $selectedRoomIndex) {
+                                Text("electricity.please_select".localized).tag(nil as Int?)
+                                ForEach(Array(rooms.enumerated()), id: \.element.value) { index, room in
+                                    Text(room.name).tag(index as Int?)
+                                }
+                            }
+                            .onChange(of: selectedRoomIndex) { _, newValue in
+                                guard let newValue, rooms.indices.contains(newValue), !isDisplayNameCustomized else { return }
+                                displayName = rooms[newValue].name
+                            }
+                        }
                         
                         TextField("electricity.display_name".localized, text: $displayName)
+                            .onChange(of: displayName) { _, newValue in
+                                isDisplayNameCustomized = newValue != selectedRoom?.name
+                            }
                     }
                 }
                 
@@ -461,23 +490,15 @@ struct AddElectricityConfigView: View {
     }
     
     private var canAdd: Bool {
-        selectedArea != nil && selectedBuilding != nil && !roomId.isEmpty && !displayName.isEmpty
+        selectedArea != nil && selectedBuilding != nil && selectedRoom != nil && !displayName.isEmpty
     }
     
     private func loadAreas() async {
         isLoadingAreas = true
         defer { isLoadingAreas = false }
         
-        guard let username = settings.username,
-              let password = KeychainHelper.read(service: KeychainServices.localKeychain, account: username) else {
-            errorMessage = "electricity.error_not_logged_in".localized
-            return
-        }
-        
         do {
-            let client = DefaultHTTPClient(username: username, password: password)
-            let app = JwqywxApplication(client: client)
-            areas = try await app.getElectricityAreas()
+            areas = try await campusCardSession.getAreas()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -489,30 +510,35 @@ struct AddElectricityConfigView: View {
         isLoadingBuildings = true
         defer { isLoadingBuildings = false }
         
-        guard let username = settings.username,
-              let password = KeychainHelper.read(service: KeychainServices.localKeychain, account: username) else {
-            errorMessage = "electricity.error_not_logged_in".localized
-            return
-        }
-        
         do {
-            let client = DefaultHTTPClient(username: username, password: password)
-            let app = JwqywxApplication(client: client)
-            buildings = try await app.getBuildings(area: area)
+            buildings = try await campusCardSession.getBuildings(for: area)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func loadRooms() async {
+        guard let area = selectedArea, let building = selectedBuilding else { return }
+
+        isLoadingRooms = true
+        defer { isLoadingRooms = false }
+
+        do {
+            rooms = try await campusCardSession.getRooms(for: area, building: building)
         } catch {
             errorMessage = error.localizedDescription
         }
     }
     
     private func addConfig() {
-        guard let area = selectedArea, let building = selectedBuilding else { return }
+        guard let area = selectedArea, let building = selectedBuilding, let room = selectedRoom else { return }
         
         let config = ElectricityConfig(
-            areaId: area.aid,
-            areaName: area.areaname,
-            buildingId: building.buildingid,
-            buildingName: building.building,
-            roomId: roomId,
+            areaId: area.value,
+            areaName: area.name,
+            buildingId: building.value,
+            buildingName: building.name,
+            roomId: room.value,
             displayName: displayName
         )
         
@@ -528,20 +554,8 @@ struct AddElectricityConfigView: View {
     
     // 为新添加的配置查询电量
     private func queryElectricityForNewConfig(_ config: ElectricityConfig) async {
-        guard let username = settings.username,
-              let password = KeychainHelper.read(service: KeychainServices.localKeychain, account: username) else {
-            return
-        }
-        
         do {
-            let area = ElectricityArea(area: config.areaName, areaname: config.areaName, aid: config.areaId)
-            let building = Building(building: config.buildingName, buildingid: config.buildingId)
-            
-            let client = DefaultHTTPClient(username: username, password: password)
-            let app = JwqywxApplication(client: client)
-            let response = try await app.queryElectricity(area: area, building: building, roomId: config.roomId)
-            
-            if let balance = ElectricityMessageParser.parseBalance(from: response.errmsg) {
+            if let balance = try await campusCardSession.queryElectricity(for: config) {
                 manager.addRecord(for: config.id, balance: balance)
             }
         } catch {

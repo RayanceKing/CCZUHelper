@@ -10,15 +10,14 @@
 		4502F37C2F4D77DE00EE98BB /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45D226192F4B67E1008F27CC /* StoreKit.framework */; };
 		451C3EAD30DBB20600DE6DE4 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EAC30DBB20600DE6DE4 /* MarkdownUI */; };
 		451C3EC030DBB33300DE6DE4 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EBF30DBB33300DE6DE4 /* Kingfisher */; };
-		451C3EC330DBB34A00DE6DE4 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC230DBB34A00DE6DE4 /* CCZUKit */; };
 		451C3EC630DBB3BB00DE6DE4 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC530DBB3BB00DE6DE4 /* Auth */; };
 		451C3EC830DBB3BB00DE6DE4 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC730DBB3BB00DE6DE4 /* Functions */; };
 		451C3ECA30DBB3BB00DE6DE4 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC930DBB3BB00DE6DE4 /* PostgREST */; };
 		451C3ECC30DBB3BB00DE6DE4 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECB30DBB3BB00DE6DE4 /* Realtime */; };
 		451C3ECE30DBB3BB00DE6DE4 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECD30DBB3BB00DE6DE4 /* Storage */; };
 		451C3ED030DBB3BB00DE6DE4 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECF30DBB3BB00DE6DE4 /* Supabase */; };
-		451C3ED330DBB61200DE6DE4 /* Mantis in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED230DBB61200DE6DE4 /* Mantis */; };
-		451C3ED530DBB61200DE6DE4 /* MantisCore in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED430DBB61200DE6DE4 /* MantisCore */; };
+		451C3ED330DBB61200DE6DE4 /* Mantis in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 451C3ED230DBB61200DE6DE4 /* Mantis */; };
+		451C3ED530DBB61200DE6DE4 /* MantisCore in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 451C3ED430DBB61200DE6DE4 /* MantisCore */; };
 		4555E0352EE1D1FC008E1606 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0342EE1D1FC008E1606 /* WidgetKit.framework */; };
 		4555E0372EE1D1FC008E1606 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0362EE1D1FC008E1606 /* SwiftUI.framework */; };
 		4555E0442EE1D1FD008E1606 /* CCZUHelperWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4555E0322EE1D1FC008E1606 /* CCZUHelperWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -26,6 +25,8 @@
 		455661E62F4DC9900043532C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0342EE1D1FC008E1606 /* WidgetKit.framework */; };
 		455661E72F4DC9900043532C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0362EE1D1FC008E1606 /* SwiftUI.framework */; };
 		455661F62F4DC9910043532C /* WatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 455661E52F4DC9900043532C /* WatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4583CEAD30DC0CE2009F61E0 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4583CEAC30DC0CE2009F61E0 /* CCZUKit */; };
+		4583CEBA30DC2756009F61E0 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4583CEB930DC2756009F61E0 /* CCZUKit */; };
 		458F2C5230515A3800EF9A30 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 		458F2C5530515B8C00EF9A30 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 		459984542EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
@@ -273,12 +274,13 @@
 				451C3EAD30DBB20600DE6DE4 /* MarkdownUI in Frameworks */,
 				45FC934E30DB86AF00586E2A /* CCZUKit in Frameworks */,
 				45A6CC6130DA68B8006C1981 /* CCZUKit in Frameworks */,
+				4583CEAD30DC0CE2009F61E0 /* CCZUKit in Frameworks */,
+				4583CEBA30DC2756009F61E0 /* CCZUKit in Frameworks */,
 				451C3ED030DBB3BB00DE6DE4 /* Supabase in Frameworks */,
 				451C3ECE30DBB3BB00DE6DE4 /* Storage in Frameworks */,
 				4502F37C2F4D77DE00EE98BB /* StoreKit.framework in Frameworks */,
 				451C3ED530DBB61200DE6DE4 /* MantisCore in Frameworks */,
 				45A6CC8730DAD033006C1981 /* CCZUKit in Frameworks */,
-				451C3EC330DBB34A00DE6DE4 /* CCZUKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -411,7 +413,6 @@
 				45FC934D30DB86AF00586E2A /* CCZUKit */,
 				451C3EAC30DBB20600DE6DE4 /* MarkdownUI */,
 				451C3EBF30DBB33300DE6DE4 /* Kingfisher */,
-				451C3EC230DBB34A00DE6DE4 /* CCZUKit */,
 				451C3EC530DBB3BB00DE6DE4 /* Auth */,
 				451C3EC730DBB3BB00DE6DE4 /* Functions */,
 				451C3EC930DBB3BB00DE6DE4 /* PostgREST */,
@@ -420,6 +421,8 @@
 				451C3ECF30DBB3BB00DE6DE4 /* Supabase */,
 				451C3ED230DBB61200DE6DE4 /* Mantis */,
 				451C3ED430DBB61200DE6DE4 /* MantisCore */,
+				4583CEAC30DC0CE2009F61E0 /* CCZUKit */,
+				4583CEB930DC2756009F61E0 /* CCZUKit */,
 			);
 			productName = CCZUHelper;
 			productReference = 4500C7672EDC539F0023FA7D /* CCZUHelper.app */;
@@ -638,9 +641,9 @@
 			packageReferences = (
 				451C3EAB30DBB20600DE6DE4 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
 				451C3EBE30DBB33300DE6DE4 /* XCRemoteSwiftPackageReference "Kingfisher" */,
-				451C3EC130DBB34A00DE6DE4 /* XCRemoteSwiftPackageReference "CCZUKit" */,
 				451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */,
 				451C3ED130DBB61200DE6DE4 /* XCRemoteSwiftPackageReference "Mantis" */,
+				4583CEB830DC2756009F61E0 /* XCRemoteSwiftPackageReference "CCZUKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4500C7682EDC539F0023FA7D /* Products */;
@@ -952,7 +955,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1026,7 +1029,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1203,7 +1206,7 @@
 				CODE_SIGN_ENTITLEMENTS = "CCZUHelperLite Watch App/CCZUHelperLite Watch AppDebug.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1239,7 +1242,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "CCZUHelperLite Watch App/CCZUHelperLite Watch App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1372,7 +1375,7 @@
 				CODE_SIGN_ENTITLEMENTS = CCZUHelperWidgetExtension.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1419,7 +1422,7 @@
 				CODE_SIGN_ENTITLEMENTS = CCZUHelperWidgetExtension.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1466,7 +1469,7 @@
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/WatchWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
@@ -1500,7 +1503,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/WatchWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
@@ -1631,14 +1634,6 @@
 				minimumVersion = 8.17.2;
 			};
 		};
-		451C3EC130DBB34A00DE6DE4 /* XCRemoteSwiftPackageReference "CCZUKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RayanceKing/CCZUKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
-		};
 		451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/RayanceKing/supabase-swift";
@@ -1657,6 +1652,14 @@
 				kind = branch;
 			};
 		};
+		4583CEB830DC2756009F61E0 /* XCRemoteSwiftPackageReference "CCZUKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RayanceKing/CCZUKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1669,11 +1672,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 451C3EBE30DBB33300DE6DE4 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
-		};
-		451C3EC230DBB34A00DE6DE4 /* CCZUKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 451C3EC130DBB34A00DE6DE4 /* XCRemoteSwiftPackageReference "CCZUKit" */;
-			productName = CCZUKit;
 		};
 		451C3EC530DBB3BB00DE6DE4 /* Auth */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -1714,6 +1712,15 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 451C3ED130DBB61200DE6DE4 /* XCRemoteSwiftPackageReference "Mantis" */;
 			productName = MantisCore;
+		};
+		4583CEAC30DC0CE2009F61E0 /* CCZUKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CCZUKit;
+		};
+		4583CEB930DC2756009F61E0 /* CCZUKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4583CEB830DC2756009F61E0 /* XCRemoteSwiftPackageReference "CCZUKit" */;
+			productName = CCZUKit;
 		};
 		45A6CC5930DA6770006C1981 /* CCZUKit */ = {
 			isa = XCSwiftPackageProductDependency;
