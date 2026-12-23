@@ -3,12 +3,22 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 100;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		4502F37C2F4D77DE00EE98BB /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 45D226192F4B67E1008F27CC /* StoreKit.framework */; };
-		451AB6AE3015C1EE006E7AD9 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 451AB6AD3015C1EE006E7AD9 /* Kingfisher */; };
+		451C3EAD30DBB20600DE6DE4 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EAC30DBB20600DE6DE4 /* MarkdownUI */; };
+		451C3EC030DBB33300DE6DE4 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EBF30DBB33300DE6DE4 /* Kingfisher */; };
+		451C3EC330DBB34A00DE6DE4 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC230DBB34A00DE6DE4 /* CCZUKit */; };
+		451C3EC630DBB3BB00DE6DE4 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC530DBB3BB00DE6DE4 /* Auth */; };
+		451C3EC830DBB3BB00DE6DE4 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC730DBB3BB00DE6DE4 /* Functions */; };
+		451C3ECA30DBB3BB00DE6DE4 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3EC930DBB3BB00DE6DE4 /* PostgREST */; };
+		451C3ECC30DBB3BB00DE6DE4 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECB30DBB3BB00DE6DE4 /* Realtime */; };
+		451C3ECE30DBB3BB00DE6DE4 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECD30DBB3BB00DE6DE4 /* Storage */; };
+		451C3ED030DBB3BB00DE6DE4 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECF30DBB3BB00DE6DE4 /* Supabase */; };
+		451C3ED330DBB61200DE6DE4 /* Mantis in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED230DBB61200DE6DE4 /* Mantis */; };
+		451C3ED530DBB61200DE6DE4 /* MantisCore in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED430DBB61200DE6DE4 /* MantisCore */; };
 		4555E0352EE1D1FC008E1606 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0342EE1D1FC008E1606 /* WidgetKit.framework */; };
 		4555E0372EE1D1FC008E1606 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0362EE1D1FC008E1606 /* SwiftUI.framework */; };
 		4555E0442EE1D1FD008E1606 /* CCZUHelperWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4555E0322EE1D1FC008E1606 /* CCZUHelperWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -21,18 +31,10 @@
 		459984542EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
 		459984552EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
 		459984562EE6B4A50077D877 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 459984532EE6B4A50077D877 /* AppIcon.icon */; };
-		45A0E6652F553FAE00CABD59 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E6642F553FAE00CABD59 /* Auth */; };
-		45A0E6672F553FAE00CABD59 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E6662F553FAE00CABD59 /* Functions */; };
-		45A0E6692F553FAE00CABD59 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E6682F553FAE00CABD59 /* PostgREST */; };
-		45A0E66B2F553FAE00CABD59 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E66A2F553FAE00CABD59 /* Realtime */; };
-		45A0E66D2F553FAE00CABD59 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E66C2F553FAE00CABD59 /* Storage */; };
-		45A0E66F2F553FBD00CABD59 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 45A0E66E2F553FBD00CABD59 /* Supabase */; };
 		45A6CC5A30DA6770006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC5930DA6770006C1981 /* CCZUKit */; };
 		45A6CC6130DA68B8006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC6030DA68B8006C1981 /* CCZUKit */; };
 		45A6CC8730DAD033006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC8630DAD033006C1981 /* CCZUKit */; };
-		45A6CC8E30DAD1D8006C1981 /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45A6CC8D30DAD1D8006C1981 /* CCZUKit */; };
-		45ADB57E2F55388F0074995A /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 45ADB57D2F55388F0074995A /* MarkdownUI */; };
-		45AF75BA2F5923C000D59BFE /* Mantis in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 45AF75B92F5923C000D59BFE /* Mantis */; };
+		45FC934E30DB86AF00586E2A /* CCZUKit in Frameworks */ = {isa = PBXBuildFile; productRef = 45FC934D30DB86AF00586E2A /* CCZUKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -83,38 +85,46 @@
 /* Begin PBXCopyFilesBuildPhase section */
 		4555E0492EE1D1FD008E1606 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
 			dstPath = "";
-			dstSubfolder = PlugIns;
+			dstSubfolderSpec = 13;
 			files = (
 				4555E0442EE1D1FD008E1606 /* CCZUHelperWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4555E3882EE3C973008E1606 /* Embed ExtensionKit Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
 			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
-			dstSubfolder = Product;
+			dstSubfolderSpec = 16;
 			files = (
 			);
 			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4555E42A2EE3CD1B008E1606 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
-			dstSubfolder = Product;
+			dstSubfolderSpec = 16;
 			files = (
 				4555E42B2EE3CD1B008E1606 /* CCZUHelperLite Watch App.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		455661DC2F4DC9670043532C /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
 			dstPath = "";
-			dstSubfolder = PlugIns;
+			dstSubfolderSpec = 13;
 			files = (
 				455661F62F4DC9910043532C /* WatchWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -249,63 +259,81 @@
 /* Begin PBXFrameworksBuildPhase section */
 		4500C7642EDC539F0023FA7D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
+				451C3EC830DBB3BB00DE6DE4 /* Functions in Frameworks */,
 				458F2C5530515B8C00EF9A30 /* (null) in Frameworks */,
-				45A0E66F2F553FBD00CABD59 /* Supabase in Frameworks */,
+				451C3ECA30DBB3BB00DE6DE4 /* PostgREST in Frameworks */,
+				451C3ECC30DBB3BB00DE6DE4 /* Realtime in Frameworks */,
+				451C3ED330DBB61200DE6DE4 /* Mantis in Frameworks */,
 				45A6CC5A30DA6770006C1981 /* CCZUKit in Frameworks */,
+				451C3EC630DBB3BB00DE6DE4 /* Auth in Frameworks */,
+				451C3EC030DBB33300DE6DE4 /* Kingfisher in Frameworks */,
 				458F2C5230515A3800EF9A30 /* (null) in Frameworks */,
-				45A6CC8E30DAD1D8006C1981 /* CCZUKit in Frameworks */,
-				45A0E66B2F553FAE00CABD59 /* Realtime in Frameworks */,
-				45A0E6652F553FAE00CABD59 /* Auth in Frameworks */,
+				451C3EAD30DBB20600DE6DE4 /* MarkdownUI in Frameworks */,
+				45FC934E30DB86AF00586E2A /* CCZUKit in Frameworks */,
 				45A6CC6130DA68B8006C1981 /* CCZUKit in Frameworks */,
-				45AF75BA2F5923C000D59BFE /* Mantis in Frameworks */,
-				45A0E6692F553FAE00CABD59 /* PostgREST in Frameworks */,
-				45A0E6672F553FAE00CABD59 /* Functions in Frameworks */,
+				451C3ED030DBB3BB00DE6DE4 /* Supabase in Frameworks */,
+				451C3ECE30DBB3BB00DE6DE4 /* Storage in Frameworks */,
 				4502F37C2F4D77DE00EE98BB /* StoreKit.framework in Frameworks */,
-				451AB6AE3015C1EE006E7AD9 /* Kingfisher in Frameworks */,
+				451C3ED530DBB61200DE6DE4 /* MantisCore in Frameworks */,
 				45A6CC8730DAD033006C1981 /* CCZUKit in Frameworks */,
-				45A0E66D2F553FAE00CABD59 /* Storage in Frameworks */,
-				45ADB57E2F55388F0074995A /* MarkdownUI in Frameworks */,
+				451C3EC330DBB34A00DE6DE4 /* CCZUKit in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4500C7732EDC53A10023FA7D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4500C77D2EDC53A10023FA7D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		452302332EE3D52100F3FF0F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4523023F2EE3D52200F3FF0F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		452302492EE3D52200F3FF0F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4555E02F2EE1D1FC008E1606 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				4555E0372EE1D1FC008E1606 /* SwiftUI.framework in Frameworks */,
 				4555E0352EE1D1FC008E1606 /* WidgetKit.framework in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		455661E22F4DC9900043532C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				455661E72F4DC9900043532C /* SwiftUI.framework in Frameworks */,
 				455661E62F4DC9900043532C /* WidgetKit.framework in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -377,19 +405,21 @@
 			);
 			name = CCZUHelper;
 			packageProductDependencies = (
-				45ADB57D2F55388F0074995A /* MarkdownUI */,
-				45A0E6642F553FAE00CABD59 /* Auth */,
-				45A0E6662F553FAE00CABD59 /* Functions */,
-				45A0E6682F553FAE00CABD59 /* PostgREST */,
-				45A0E66A2F553FAE00CABD59 /* Realtime */,
-				45A0E66C2F553FAE00CABD59 /* Storage */,
-				45A0E66E2F553FBD00CABD59 /* Supabase */,
-				45AF75B92F5923C000D59BFE /* Mantis */,
-				451AB6AD3015C1EE006E7AD9 /* Kingfisher */,
 				45A6CC5930DA6770006C1981 /* CCZUKit */,
 				45A6CC6030DA68B8006C1981 /* CCZUKit */,
 				45A6CC8630DAD033006C1981 /* CCZUKit */,
-				45A6CC8D30DAD1D8006C1981 /* CCZUKit */,
+				45FC934D30DB86AF00586E2A /* CCZUKit */,
+				451C3EAC30DBB20600DE6DE4 /* MarkdownUI */,
+				451C3EBF30DBB33300DE6DE4 /* Kingfisher */,
+				451C3EC230DBB34A00DE6DE4 /* CCZUKit */,
+				451C3EC530DBB3BB00DE6DE4 /* Auth */,
+				451C3EC730DBB3BB00DE6DE4 /* Functions */,
+				451C3EC930DBB3BB00DE6DE4 /* PostgREST */,
+				451C3ECB30DBB3BB00DE6DE4 /* Realtime */,
+				451C3ECD30DBB3BB00DE6DE4 /* Storage */,
+				451C3ECF30DBB3BB00DE6DE4 /* Supabase */,
+				451C3ED230DBB61200DE6DE4 /* Mantis */,
+				451C3ED430DBB61200DE6DE4 /* MantisCore */,
 			);
 			productName = CCZUHelper;
 			productReference = 4500C7672EDC539F0023FA7D /* CCZUHelper.app */;
@@ -412,6 +442,8 @@
 				4500C7792EDC53A10023FA7D /* CCZUHelperTests */,
 			);
 			name = CCZUHelperTests;
+			packageProductDependencies = (
+			);
 			productName = CCZUHelperTests;
 			productReference = 4500C7762EDC53A10023FA7D /* CCZUHelperTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -430,6 +462,8 @@
 				4500C7822EDC53A10023FA7D /* PBXTargetDependency */,
 			);
 			name = CCZUHelperUITests;
+			packageProductDependencies = (
+			);
 			productName = CCZUHelperUITests;
 			productReference = 4500C7802EDC53A10023FA7D /* CCZUHelperUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -452,6 +486,8 @@
 				452302372EE3D52100F3FF0F /* CCZUHelperLite Watch App */,
 			);
 			name = "CCZUHelperLite Watch App";
+			packageProductDependencies = (
+			);
 			productName = "CCZUHelperLite Watch App";
 			productReference = 452302362EE3D52100F3FF0F /* CCZUHelperLite Watch App.app */;
 			productType = "com.apple.product-type.application";
@@ -473,6 +509,8 @@
 				452302452EE3D52200F3FF0F /* CCZUHelperLite Watch AppTests */,
 			);
 			name = "CCZUHelperLite Watch AppTests";
+			packageProductDependencies = (
+			);
 			productName = "CCZUHelperLite Watch AppTests";
 			productReference = 452302422EE3D52200F3FF0F /* CCZUHelperLite Watch AppTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -494,6 +532,8 @@
 				4523024F2EE3D52200F3FF0F /* CCZUHelperLite Watch AppUITests */,
 			);
 			name = "CCZUHelperLite Watch AppUITests";
+			packageProductDependencies = (
+			);
 			productName = "CCZUHelperLite Watch AppUITests";
 			productReference = 4523024C2EE3D52200F3FF0F /* CCZUHelperLite Watch AppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -508,10 +548,14 @@
 			);
 			buildRules = (
 			);
+			dependencies = (
+			);
 			fileSystemSynchronizedGroups = (
 				4555E0382EE1D1FC008E1606 /* CCZUHelperWidget */,
 			);
 			name = CCZUHelperWidgetExtension;
+			packageProductDependencies = (
+			);
 			productName = CCZUHelperWidgetExtension;
 			productReference = 4555E0322EE1D1FC008E1606 /* CCZUHelperWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -526,10 +570,14 @@
 			);
 			buildRules = (
 			);
+			dependencies = (
+			);
 			fileSystemSynchronizedGroups = (
 				455661E82F4DC9900043532C /* WatchWidget */,
 			);
 			name = WatchWidgetExtension;
+			packageProductDependencies = (
+			);
 			productName = WatchWidgetExtension;
 			productReference = 455661E52F4DC9900043532C /* WatchWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -588,11 +636,11 @@
 			mainGroup = 4500C75E2EDC539F0023FA7D;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				45ADB57C2F55388F0074995A /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
-				45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */,
-				45AF75B82F5923C000D59BFE /* XCRemoteSwiftPackageReference "Mantis" */,
-				451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */,
-				45A6CC8C30DAD1D8006C1981 /* XCRemoteSwiftPackageReference "CCZUKit" */,
+				451C3EAB30DBB20600DE6DE4 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
+				451C3EBE30DBB33300DE6DE4 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				451C3EC130DBB34A00DE6DE4 /* XCRemoteSwiftPackageReference "CCZUKit" */,
+				451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				451C3ED130DBB61200DE6DE4 /* XCRemoteSwiftPackageReference "Mantis" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4500C7682EDC539F0023FA7D /* Products */;
@@ -614,89 +662,121 @@
 /* Begin PBXResourcesBuildPhase section */
 		4500C7652EDC539F0023FA7D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				459984542EE6B4A50077D877 /* AppIcon.icon in Resources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4500C7742EDC53A10023FA7D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4500C77E2EDC53A10023FA7D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		452302342EE3D52100F3FF0F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				459984552EE6B4A50077D877 /* AppIcon.icon in Resources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		452302402EE3D52200F3FF0F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4523024A2EE3D52200F3FF0F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4555E0302EE1D1FC008E1606 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				459984562EE6B4A50077D877 /* AppIcon.icon in Resources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		455661E32F4DC9900043532C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		4500C7632EDC539F0023FA7D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4500C7722EDC53A10023FA7D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4500C77C2EDC53A10023FA7D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		452302322EE3D52100F3FF0F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4523023E2EE3D52200F3FF0F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		452302482EE3D52200F3FF0F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4555E02E2EE1D1FC008E1606 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		455661E12F4DC9900043532C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
@@ -739,7 +819,7 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		4500C7882EDC53A10023FA7D /* Debug configuration for PBXProject "CCZUHelper" */ = {
+		4500C7882EDC53A10023FA7D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -804,7 +884,7 @@
 			};
 			name = Debug;
 		};
-		4500C7892EDC53A10023FA7D /* Release configuration for PBXProject "CCZUHelper" */ = {
+		4500C7892EDC53A10023FA7D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -861,7 +941,7 @@
 			};
 			name = Release;
 		};
-		4500C78B2EDC53A10023FA7D /* Debug configuration for PBXNativeTarget "CCZUHelper" */ = {
+		4500C78B2EDC53A10023FA7D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
@@ -872,7 +952,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -935,7 +1015,7 @@
 			};
 			name = Debug;
 		};
-		4500C78C2EDC53A10023FA7D /* Release configuration for PBXNativeTarget "CCZUHelper" */ = {
+		4500C78C2EDC53A10023FA7D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
@@ -946,7 +1026,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1009,7 +1089,7 @@
 			};
 			name = Release;
 		};
-		4500C78E2EDC53A10023FA7D /* Debug configuration for PBXNativeTarget "CCZUHelperTests" */ = {
+		4500C78E2EDC53A10023FA7D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1036,7 +1116,7 @@
 			};
 			name = Debug;
 		};
-		4500C78F2EDC53A10023FA7D /* Release configuration for PBXNativeTarget "CCZUHelperTests" */ = {
+		4500C78F2EDC53A10023FA7D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1063,7 +1143,7 @@
 			};
 			name = Release;
 		};
-		4500C7912EDC53A10023FA7D /* Debug configuration for PBXNativeTarget "CCZUHelperUITests" */ = {
+		4500C7912EDC53A10023FA7D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -1089,7 +1169,7 @@
 			};
 			name = Debug;
 		};
-		4500C7922EDC53A10023FA7D /* Release configuration for PBXNativeTarget "CCZUHelperUITests" */ = {
+		4500C7922EDC53A10023FA7D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -1115,7 +1195,7 @@
 			};
 			name = Release;
 		};
-		452302572EE3D52200F3FF0F /* Debug configuration for PBXNativeTarget "CCZUHelperLite Watch App" */ = {
+		452302572EE3D52200F3FF0F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1123,7 +1203,7 @@
 				CODE_SIGN_ENTITLEMENTS = "CCZUHelperLite Watch App/CCZUHelperLite Watch AppDebug.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1152,14 +1232,14 @@
 			};
 			name = Debug;
 		};
-		452302582EE3D52200F3FF0F /* Release configuration for PBXNativeTarget "CCZUHelperLite Watch App" */ = {
+		452302582EE3D52200F3FF0F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "CCZUHelperLite Watch App/CCZUHelperLite Watch App.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1188,7 +1268,7 @@
 			};
 			name = Release;
 		};
-		452302592EE3D52200F3FF0F /* Debug configuration for PBXNativeTarget "CCZUHelperLite Watch AppTests" */ = {
+		452302592EE3D52200F3FF0F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1213,7 +1293,7 @@
 			};
 			name = Debug;
 		};
-		4523025A2EE3D52200F3FF0F /* Release configuration for PBXNativeTarget "CCZUHelperLite Watch AppTests" */ = {
+		4523025A2EE3D52200F3FF0F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1239,7 +1319,7 @@
 			};
 			name = Release;
 		};
-		4523025B2EE3D52200F3FF0F /* Debug configuration for PBXNativeTarget "CCZUHelperLite Watch AppUITests" */ = {
+		4523025B2EE3D52200F3FF0F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -1261,7 +1341,7 @@
 			};
 			name = Debug;
 		};
-		4523025C2EE3D52200F3FF0F /* Release configuration for PBXNativeTarget "CCZUHelperLite Watch AppUITests" */ = {
+		4523025C2EE3D52200F3FF0F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -1284,7 +1364,7 @@
 			};
 			name = Release;
 		};
-		4555E0462EE1D1FD008E1606 /* Debug configuration for PBXNativeTarget "CCZUHelperWidgetExtension" */ = {
+		4555E0462EE1D1FD008E1606 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1292,7 +1372,7 @@
 				CODE_SIGN_ENTITLEMENTS = CCZUHelperWidgetExtension.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1331,7 +1411,7 @@
 			};
 			name = Debug;
 		};
-		4555E0472EE1D1FD008E1606 /* Release configuration for PBXNativeTarget "CCZUHelperWidgetExtension" */ = {
+		4555E0472EE1D1FD008E1606 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1339,7 +1419,7 @@
 				CODE_SIGN_ENTITLEMENTS = CCZUHelperWidgetExtension.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				ENABLE_APP_SANDBOX = YES;
@@ -1378,7 +1458,7 @@
 			};
 			name = Release;
 		};
-		455661F82F4DC9910043532C /* Debug configuration for PBXNativeTarget "WatchWidgetExtension" */ = {
+		455661F82F4DC9910043532C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1386,7 +1466,7 @@
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/WatchWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
@@ -1413,14 +1493,14 @@
 			};
 			name = Debug;
 		};
-		455661F92F4DC9910043532C /* Release configuration for PBXNativeTarget "WatchWidgetExtension" */ = {
+		455661F92F4DC9910043532C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = WatchWidget/WatchWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 30;
+				CURRENT_PROJECT_VERSION = 31;
 				DEVELOPMENT_TEAM = H2NS3XTS96;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WatchWidget/Info.plist;
@@ -1454,106 +1534,88 @@
 		4500C7622EDC539F0023FA7D /* Build configuration list for PBXProject "CCZUHelper" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4500C7882EDC53A10023FA7D /* Debug configuration for PBXProject "CCZUHelper" */,
-				4500C7892EDC53A10023FA7D /* Release configuration for PBXProject "CCZUHelper" */,
+				4500C7882EDC53A10023FA7D /* Debug */,
+				4500C7892EDC53A10023FA7D /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		4500C78A2EDC53A10023FA7D /* Build configuration list for PBXNativeTarget "CCZUHelper" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4500C78B2EDC53A10023FA7D /* Debug configuration for PBXNativeTarget "CCZUHelper" */,
-				4500C78C2EDC53A10023FA7D /* Release configuration for PBXNativeTarget "CCZUHelper" */,
+				4500C78B2EDC53A10023FA7D /* Debug */,
+				4500C78C2EDC53A10023FA7D /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		4500C78D2EDC53A10023FA7D /* Build configuration list for PBXNativeTarget "CCZUHelperTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4500C78E2EDC53A10023FA7D /* Debug configuration for PBXNativeTarget "CCZUHelperTests" */,
-				4500C78F2EDC53A10023FA7D /* Release configuration for PBXNativeTarget "CCZUHelperTests" */,
+				4500C78E2EDC53A10023FA7D /* Debug */,
+				4500C78F2EDC53A10023FA7D /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		4500C7902EDC53A10023FA7D /* Build configuration list for PBXNativeTarget "CCZUHelperUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4500C7912EDC53A10023FA7D /* Debug configuration for PBXNativeTarget "CCZUHelperUITests" */,
-				4500C7922EDC53A10023FA7D /* Release configuration for PBXNativeTarget "CCZUHelperUITests" */,
+				4500C7912EDC53A10023FA7D /* Debug */,
+				4500C7922EDC53A10023FA7D /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		4523025D2EE3D52200F3FF0F /* Build configuration list for PBXNativeTarget "CCZUHelperLite Watch App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				452302572EE3D52200F3FF0F /* Debug configuration for PBXNativeTarget "CCZUHelperLite Watch App" */,
-				452302582EE3D52200F3FF0F /* Release configuration for PBXNativeTarget "CCZUHelperLite Watch App" */,
+				452302572EE3D52200F3FF0F /* Debug */,
+				452302582EE3D52200F3FF0F /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		4523025E2EE3D52200F3FF0F /* Build configuration list for PBXNativeTarget "CCZUHelperLite Watch AppTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				452302592EE3D52200F3FF0F /* Debug configuration for PBXNativeTarget "CCZUHelperLite Watch AppTests" */,
-				4523025A2EE3D52200F3FF0F /* Release configuration for PBXNativeTarget "CCZUHelperLite Watch AppTests" */,
+				452302592EE3D52200F3FF0F /* Debug */,
+				4523025A2EE3D52200F3FF0F /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		4523025F2EE3D52200F3FF0F /* Build configuration list for PBXNativeTarget "CCZUHelperLite Watch AppUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4523025B2EE3D52200F3FF0F /* Debug configuration for PBXNativeTarget "CCZUHelperLite Watch AppUITests" */,
-				4523025C2EE3D52200F3FF0F /* Release configuration for PBXNativeTarget "CCZUHelperLite Watch AppUITests" */,
+				4523025B2EE3D52200F3FF0F /* Debug */,
+				4523025C2EE3D52200F3FF0F /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		4555E0452EE1D1FD008E1606 /* Build configuration list for PBXNativeTarget "CCZUHelperWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4555E0462EE1D1FD008E1606 /* Debug configuration for PBXNativeTarget "CCZUHelperWidgetExtension" */,
-				4555E0472EE1D1FD008E1606 /* Release configuration for PBXNativeTarget "CCZUHelperWidgetExtension" */,
+				4555E0462EE1D1FD008E1606 /* Debug */,
+				4555E0472EE1D1FD008E1606 /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		455661F72F4DC9910043532C /* Build configuration list for PBXNativeTarget "WatchWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				455661F82F4DC9910043532C /* Debug configuration for PBXNativeTarget "WatchWidgetExtension" */,
-				455661F92F4DC9910043532C /* Release configuration for PBXNativeTarget "WatchWidgetExtension" */,
+				455661F82F4DC9910043532C /* Debug */,
+				455661F92F4DC9910043532C /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/onevcat/Kingfisher";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 8.12.0;
-			};
-		};
-		45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RayanceKing/supabase-swift";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.55.3;
-			};
-			traits = (
-				OpenTelemetry,
-			);
-		};
-		45A6CC8C30DAD1D8006C1981 /* XCRemoteSwiftPackageReference "CCZUKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RayanceKing/CCZUKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.1.7;
-			};
-		};
-		45ADB57C2F55388F0074995A /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
+		451C3EAB30DBB20600DE6DE4 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/RayanceKing/swift-markdown-ui";
 			requirement = {
@@ -1561,51 +1623,97 @@
 				minimumVersion = 2.4.1;
 			};
 		};
-		45AF75B82F5923C000D59BFE /* XCRemoteSwiftPackageReference "Mantis" */ = {
+		451C3EBE30DBB33300DE6DE4 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RayanceKing/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.17.2;
+			};
+		};
+		451C3EC130DBB34A00DE6DE4 /* XCRemoteSwiftPackageReference "CCZUKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RayanceKing/CCZUKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+		451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RayanceKing/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+			traits = (
+			);
+		};
+		451C3ED130DBB61200DE6DE4 /* XCRemoteSwiftPackageReference "Mantis" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/RayanceKing/Mantis";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.1.0;
+				branch = "release-v4.0.0";
+				kind = branch;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		451AB6AD3015C1EE006E7AD9 /* Kingfisher */ = {
+		451C3EAC30DBB20600DE6DE4 /* MarkdownUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 451AB6AC3015C1EE006E7AD9 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			package = 451C3EAB30DBB20600DE6DE4 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
+			productName = MarkdownUI;
+		};
+		451C3EBF30DBB33300DE6DE4 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 451C3EBE30DBB33300DE6DE4 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
 		};
-		45A0E6642F553FAE00CABD59 /* Auth */ = {
+		451C3EC230DBB34A00DE6DE4 /* CCZUKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			package = 451C3EC130DBB34A00DE6DE4 /* XCRemoteSwiftPackageReference "CCZUKit" */;
+			productName = CCZUKit;
+		};
+		451C3EC530DBB3BB00DE6DE4 /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Auth;
 		};
-		45A0E6662F553FAE00CABD59 /* Functions */ = {
+		451C3EC730DBB3BB00DE6DE4 /* Functions */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			package = 451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Functions;
 		};
-		45A0E6682F553FAE00CABD59 /* PostgREST */ = {
+		451C3EC930DBB3BB00DE6DE4 /* PostgREST */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			package = 451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = PostgREST;
 		};
-		45A0E66A2F553FAE00CABD59 /* Realtime */ = {
+		451C3ECB30DBB3BB00DE6DE4 /* Realtime */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			package = 451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Realtime;
 		};
-		45A0E66C2F553FAE00CABD59 /* Storage */ = {
+		451C3ECD30DBB3BB00DE6DE4 /* Storage */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			package = 451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Storage;
 		};
-		45A0E66E2F553FBD00CABD59 /* Supabase */ = {
+		451C3ECF30DBB3BB00DE6DE4 /* Supabase */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 45A0E6632F553FAE00CABD59 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			package = 451C3EC430DBB3BB00DE6DE4 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		451C3ED230DBB61200DE6DE4 /* Mantis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 451C3ED130DBB61200DE6DE4 /* XCRemoteSwiftPackageReference "Mantis" */;
+			productName = Mantis;
+		};
+		451C3ED430DBB61200DE6DE4 /* MantisCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 451C3ED130DBB61200DE6DE4 /* XCRemoteSwiftPackageReference "Mantis" */;
+			productName = MantisCore;
 		};
 		45A6CC5930DA6770006C1981 /* CCZUKit */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -1619,20 +1727,9 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = CCZUKit;
 		};
-		45A6CC8D30DAD1D8006C1981 /* CCZUKit */ = {
+		45FC934D30DB86AF00586E2A /* CCZUKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 45A6CC8C30DAD1D8006C1981 /* XCRemoteSwiftPackageReference "CCZUKit" */;
 			productName = CCZUKit;
-		};
-		45ADB57D2F55388F0074995A /* MarkdownUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 45ADB57C2F55388F0074995A /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
-			productName = MarkdownUI;
-		};
-		45AF75B92F5923C000D59BFE /* Mantis */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 45AF75B82F5923C000D59BFE /* XCRemoteSwiftPackageReference "Mantis" */;
-			productName = Mantis;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

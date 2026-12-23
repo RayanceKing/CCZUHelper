@@ -110,9 +110,7 @@ struct CreditGPAView: View {
         }
         
         do {
-            let pointsResponse = try await settings.performJwqywxOperation { app in
-                try await app.getCreditsAndRank()
-            }
+            let pointsResponse = try await settings.fetchCreditsAndRank()
 
             await MainActor.run {
                 if let point = pointsResponse.message.first {

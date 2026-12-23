@@ -10,6 +10,23 @@ import SwiftUI
 import CCZUKit
 #endif
 
+/// 教务登录方式
+enum TeachingLoginMethod: String, CaseIterable, Identifiable, Sendable {
+    /// 教务企业微信接口
+    case jwqywx
+    /// 统一身份认证（SSO），数据经 WebVPN 教务系统读取
+    case sso
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .jwqywx: return "login.method.jwqywx".localized
+        case .sso: return "login.method.sso".localized
+        }
+    }
+}
+
 /// 应用设置模型
 @Observable
 class AppSettings {
@@ -18,7 +35,16 @@ class AppSettings {
         var jwqywxApplication: JwqywxApplication?
         private var jwqywxUsername: String?
         var teachingAccountError: String?
+        /// 统一身份认证客户端（SSO / WebVPN）
+        private var ssoClient: DefaultHTTPClient?
+        private var ssoUsername: String?
+        private var ssoSessionReady = false
+        private var ssoLoginTask: Task<Void, Error>?
     #endif
+    /// 当前选择的登录方式
+    var teachingLoginMethod: TeachingLoginMethod {
+        didSet { UserDefaults.standard.set(teachingLoginMethod.rawValue, forKey: Keys.teachingLoginMethod) }
+    }
     // MARK: - 周开始日
     enum WeekStartDay: Int, CaseIterable {
         case monday = 1
@@ -108,6 +134,7 @@ class AppSettings {
         static let backgroundImagePath = "backgroundImagePath"
         static let backgroundOpacity = "backgroundOpacity" // 新增
         static let isLoggedIn = "isLoggedIn"
+        static let teachingLoginMethod = "teachingLoginMethod"
         static let username = "username"
         static let userDisplayName = "userDisplayName"
         static let teahouseDisplayName = "teahouseDisplayName"
@@ -315,6 +342,8 @@ class AppSettings {
         
         // 加载登录状态
         self.isLoggedIn = defaults.bool(forKey: Keys.isLoggedIn)
+        self.teachingLoginMethod = defaults.string(forKey: Keys.teachingLoginMethod)
+            .flatMap(TeachingLoginMethod.init(rawValue:)) ?? .jwqywx
         self.username = defaults.string(forKey: Keys.username)
         self.userDisplayName = defaults.string(forKey: Keys.userDisplayName)
         self.teahouseDisplayName = defaults.string(forKey: Keys.teahouseDisplayName)
@@ -387,24 +416,71 @@ class AppSettings {
             let client = DefaultHTTPClient(username: username, password: password)
             self.jwqywxApplication = JwqywxApplication(client: client)
             self.jwqywxUsername = username
+            self.ssoClient = DefaultHTTPClient(username: username, password: password)
+            self.ssoUsername = username
+            self.ssoSessionReady = false
             self.username = username
         }
 #endif
     }
 
 #if canImport(CCZUKit)
+    /// 配置统一身份认证（SSO / WebVPN）客户端
+    private func configureSSOClient(username: String, password: String) {
+        ssoLoginTask?.cancel()
+        ssoLoginTask = nil
+        ssoClient = DefaultHTTPClient(username: username, password: password)
+        ssoUsername = username
+        ssoSessionReady = false
+    }
+
     /// 在登录后配置教务应用客户端
     func configureJwqywx(username: String, password: String) {
         let client = DefaultHTTPClient(username: username, password: password)
         self.jwqywxApplication = JwqywxApplication(client: client)
         self.jwqywxUsername = username
+        if ssoClient == nil || ssoUsername != username {
+            configureSSOClient(username: username, password: password)
+        }
+    }
+
+    /// 切换账号时清理上一个用户的展示信息，避免头像/姓名残留
+    private func resetProfileIfAccountChanged(to newUsername: String) {
+        guard let current = username, current != newUsername else { return }
+        if let avatarPath = userAvatarPath {
+            try? FileManager.default.removeItem(atPath: avatarPath)
+        }
+        userDisplayName = nil
+        teahouseDisplayName = nil
+        userAvatarPath = nil
     }
 
     /// Install a manually entered account only after it has successfully authenticated.
     func acceptTeachingLogin(_ app: JwqywxApplication, username: String) {
+        resetProfileIfAccountChanged(to: username)
         jwqywxApplication = app
         jwqywxUsername = username
         teachingAccountError = nil
+        teachingLoginMethod = .jwqywx
+        if ssoUsername != username {
+            ssoClient = nil
+            ssoUsername = nil
+            ssoSessionReady = false
+        }
+    }
+
+    /// 接受统一身份认证（SSO）登录结果
+    func acceptSSOLogin(_ client: DefaultHTTPClient, username: String) {
+        resetProfileIfAccountChanged(to: username)
+        ssoLoginTask?.cancel()
+        ssoLoginTask = nil
+        ssoClient = client
+        ssoUsername = username
+        ssoSessionReady = true
+        teachingAccountError = nil
+        teachingLoginMethod = .sso
+        jwqywxApplication = nil
+        jwqywxUsername = nil
     }
 
     /// 从 Keychain 同步账户并配置共享教务客户端
@@ -412,12 +488,156 @@ class AppSettings {
     @discardableResult
     func configureFromKeychain() -> Bool {
         guard let (username, password) = AccountSyncManager.retrieveAccountFromiCloud(preferredUsername: username) else { return false }
+        resetProfileIfAccountChanged(to: username)
         let client = DefaultHTTPClient(username: username, password: password)
         self.jwqywxApplication = JwqywxApplication(client: client)
         self.jwqywxUsername = username
+        self.configureSSOClient(username: username, password: password)
         self.username = username
         self.isLoggedIn = true
         return true
+    }
+
+    /// 确保统一身份认证（SSO）会话可用；首次调用时通过 CAS 登录
+    func ensureSSOClient() async throws -> DefaultHTTPClient {
+        guard isLoggedIn, let username, !username.isEmpty else { throw CCZUError.notLoggedIn }
+        if ssoClient == nil || ssoUsername != username {
+            guard let password = KeychainHelper.read(service: KeychainServices.iCloudKeychain, account: username)
+                ?? KeychainHelper.read(service: KeychainServices.localKeychain, account: username) else {
+                throw NetworkError.credentialsMissing
+            }
+            configureSSOClient(username: username, password: password)
+        }
+        guard let client = ssoClient else { throw CCZUError.notLoggedIn }
+        if ssoSessionReady {
+            return client
+        }
+        if let task = ssoLoginTask {
+            try await task.value
+        } else {
+            let task = Task<Void, Error> {
+                _ = try await client.ssoUniversalLogin()
+            }
+            ssoLoginTask = task
+            do {
+                try await task.value
+            } catch {
+                ssoLoginTask = nil
+                throw error
+            }
+            ssoLoginTask = nil
+        }
+        guard ssoClient === client else { throw CancellationError() }
+        ssoSessionReady = true
+        try Task.checkCancellation()
+        guard isLoggedIn, self.username == username else { throw CancellationError() }
+        return client
+    }
+
+    /// 经统一身份认证会话执行 WebVPN 数据读取
+    func performSSOOperation<T>(
+        _ operation: @MainActor (DefaultHTTPClient) async throws -> T
+    ) async throws -> T {
+        let client = try await ensureSSOClient()
+        let account = username
+        do {
+            let result = try await operation(client)
+            try Task.checkCancellation()
+            guard isLoggedIn, username == account, ssoClient === client else { throw CancellationError() }
+            teachingAccountError = nil
+            return result
+        } catch {
+            if !(error is CancellationError) {
+                ssoSessionReady = false
+            }
+            throw error
+        }
+    }
+
+    // MARK: - 统一数据读取（按登录方式选择企业微信或 SSO / WebVPN）
+
+    /// 成绩
+    func fetchGrades() async throws -> Message<CourseGrade> {
+        if teachingLoginMethod == .sso {
+            return try await performSSOOperation { client in
+                try await client.getWebVPNGrades()
+            }
+        }
+        return try await performJwqywxOperation { app in try await app.getGrades() }
+    }
+
+    /// 学分绩点
+    func fetchCreditsAndRank() async throws -> Message<StudentPoint> {
+        if teachingLoginMethod == .sso {
+            return try await performSSOOperation { client in
+                try await client.getWebVPCreditsAndRank()
+            }
+        }
+        return try await performJwqywxOperation { app in try await app.getCreditsAndRank() }
+    }
+
+    /// 学生基本信息
+    func fetchStudentBasicInfo() async throws -> Message<StudentBasicInfo> {
+        if teachingLoginMethod == .sso {
+            return try await performSSOOperation { client in
+                try await client.getWebVPNStudentBasicInfo()
+            }
+        }
+        return try await performJwqywxOperation { app in try await app.getStudentBasicInfo() }
+    }
+
+    /// 一卡通余额（仅统一身份认证 SSO 可用）
+    func fetchCardBalance() async throws -> Message<CardBalance> {
+        try await performSSOOperation { client in
+            try await client.getWebVPNCardBalance(baseURL: nil)
+        }
+    }
+
+    /// 考试安排
+    func fetchExamArrangements(
+        term: String? = nil,
+        examType: String = CCZUConstants.Jwqywx.defaultExamType
+    ) async throws -> [ExamArrangement] {
+        if teachingLoginMethod == .sso {
+            return try await performSSOOperation { client in
+                try await client.getWebVPNExamArrangements(term: term, examType: examType)
+            }
+        }
+        return try await performJwqywxOperation { app in
+            try await app.getExamArrangements(term: term, examType: examType)
+        }
+    }
+
+    /// 当前学期课表（解析后的课程列表）
+    func fetchParsedSchedule() async throws -> [ParsedCourse] {
+        if teachingLoginMethod == .sso {
+            do {
+                let result = try await performSSOOperation { client in
+                    try await client.fetchWebVPNClassSchedule()
+                }
+                return try Self.ensureParsedCourses(result.parsedCourses)
+            } catch {
+                if error is CancellationError { throw error }
+                // 会话可能已失效或 enlink / 教务会话不同步：强制重新登录后重试一次
+                ssoSessionReady = false
+                let result = try await performSSOOperation { client in
+                    try await client.fetchWebVPNClassSchedule()
+                }
+                return try Self.ensureParsedCourses(result.parsedCourses)
+            }
+        }
+        let scheduleData = try await performJwqywxOperation { app in
+            try await app.getCurrentClassSchedule()
+        }
+        return CalendarParser.parseWeekMatrix(scheduleData)
+    }
+
+    /// 解析结果为空时给出明确错误，避免导入出空课表
+    private static func ensureParsedCourses(_ courses: [ParsedCourse]) throws -> [ParsedCourse] {
+        guard !courses.isEmpty else {
+            throw CCZUError.missingData("课表为空（当前学期可能没有已选课程，或教务会话已失效）")
+        }
+        return courses
     }
 
     /// Reuse the current account's session; never silently select a different Keychain account.
@@ -468,6 +688,12 @@ class AppSettings {
         
     #if canImport(CCZUKit)
         jwqywxApplication = nil
+        jwqywxUsername = nil
+        ssoLoginTask?.cancel()
+        ssoLoginTask = nil
+        ssoClient = nil
+        ssoUsername = nil
+        ssoSessionReady = false
         teachingAccountError = nil
     #endif
         isLoggedIn = false

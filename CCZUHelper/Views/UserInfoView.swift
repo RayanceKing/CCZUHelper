@@ -160,18 +160,15 @@ struct UserInfoView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
-        .onAppear {
-            // 1. 优先从缓存加载
+        .task(id: settings.username) {
+            // 账号切换时重置视图状态，避免残留上一个用户的数据
+            userInfo = nil
+            errorMessage = nil
+            isLoading = true
             if let cachedInfo = loadFromCache() {
                 userInfo = cachedInfo
-            } else {
-                isLoading = true
             }
-            
-            // 2. 异步刷新数据
-            Task {
-                await refreshData()
-            }
+            await refreshData()
         }
         #if os(iOS) || os(visionOS)
         .sheet(isPresented: $showImagePicker) {
@@ -214,23 +211,25 @@ struct UserInfoView: View {
     
     /// 刷新数据
     private func refreshData() async {
+        guard !Task.isCancelled else { return }
         isLoading = true
         errorMessage = nil
 
-        guard settings.isLoggedIn, settings.username != nil else {
+        guard settings.isLoggedIn, let account = settings.username else {
             await MainActor.run {
                 errorMessage = settings.isLoggedIn ? "user_info.error.missing_username".localized : "user_info.error.please_login".localized
                 isLoading = false
             }
             return
         }
-        
+
         do {
-            let infoResponse = try await settings.performJwqywxOperation { app in
-                try await app.getStudentBasicInfo()
-            }
+            let infoResponse = try await settings.fetchStudentBasicInfo()
+            // 请求期间已切换账号则丢弃结果，避免写入上一个用户的数据
+            guard !Task.isCancelled, settings.username == account else { return }
 
             await MainActor.run {
+                guard settings.username == account else { return }
                 if let basicInfo = infoResponse.message.first {
                     let newInfo = UserBasicInfo(
                         name: basicInfo.name,
@@ -259,6 +258,7 @@ struct UserInfoView: View {
                 isLoading = false
             }
         } catch {
+            guard !Task.isCancelled, settings.username == account else { return }
             isLoading = false
             errorMessage = TeachingErrorPresentation.message(for: error)
         }

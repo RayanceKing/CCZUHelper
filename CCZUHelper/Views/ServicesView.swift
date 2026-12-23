@@ -62,6 +62,7 @@ struct ServicesView: View {
     @State private var showCompetitionQuery = false
     @State private var showFitnessScore = false
     @State private var showLibrarySeat = false
+    @State private var showCardBalance = false
     @State private var selectedURLWrapper: URLWrapper?
     #if os(macOS)
     @State private var macCurrentRoute: MacServiceRoute? = nil
@@ -161,6 +162,10 @@ struct ServicesView: View {
                 FitnessTestScoreView()
                     .environment(settings)
             }
+            .sheet(isPresented: $showCardBalance) {
+                CardBalanceView()
+                    .environment(settings)
+            }
             #if canImport(UIKit)
             .sheet(item: $selectedURLWrapper) { wrapper in
                 SafariView(url: wrapper.url)
@@ -202,11 +207,7 @@ struct ServicesView: View {
         Section("services.common_functions".localized) {
             #if os(macOS)
             VStack(spacing: 10) {
-                macOSCommonFunctionGroup([
-                    ("services.course_evaluation".localized, "hand.thumbsup", { showCourseEvaluation = true }),
-                    ("services.course_selection".localized, "checklist", { showCourseSelection = true }),
-                    ("services.training_plan".localized, "doc.text", { showTrainingPlan = true }),
-                ])
+                macOSCommonFunctionGroup(macCommonFunctionItems)
             }
             .listRowInsets(EdgeInsets(top: 6, leading: 10, bottom: 8, trailing: 10))
             .listRowBackground(Color.clear)
@@ -220,9 +221,45 @@ struct ServicesView: View {
             Button(action: { showTrainingPlan = true }) {
                 Label("services.training_plan".localized, systemImage: "doc.text")
             }
+            if showsCardBalanceFunction {
+                Button(action: { showCardBalance = true }) {
+                    Label("services.card_balance".localized, systemImage: "creditcard")
+                }
+            }
             #endif
         }
     }
+
+    /// 一卡通余额依赖统一身份认证（SSO），企业微信登录时不显示
+    private var showsCardBalanceFunction: Bool {
+        settings.teachingLoginMethod == .sso
+    }
+
+    #if os(macOS)
+    private var macCommonFunctionItems: [(title: String, icon: String, action: () -> Void)] {
+        var items: [(title: String, icon: String, action: () -> Void)] = [
+            ("services.course_evaluation".localized, "hand.thumbsup", { showCourseEvaluation = true }),
+            ("services.course_selection".localized, "checklist", { showCourseSelection = true }),
+            ("services.training_plan".localized, "doc.text", { showTrainingPlan = true }),
+        ]
+        if showsCardBalanceFunction {
+            items.append(("services.card_balance".localized, "creditcard", { macPush(.cardBalance) }))
+        }
+        return items
+    }
+
+    private var macCommonFunctionRows: [MacDetailRow] {
+        var rows: [MacDetailRow] = [
+            .init(route: .courseEvaluation),
+            .init(route: .courseSelection),
+            .init(route: .trainingPlan),
+        ]
+        if showsCardBalanceFunction {
+            rows.append(.init(route: .cardBalance))
+        }
+        return rows
+    }
+    #endif
 
     #if os(macOS)
     private func macOSCommonFunctionGroup(_ items: [(title: String, icon: String, action: () -> Void)]) -> some View {
@@ -359,11 +396,7 @@ struct ServicesView: View {
 
                 macSettingsGroup(
                     title: "services.common_functions".localized,
-                    rows: [
-                        .init(route: .courseEvaluation),
-                        .init(route: .courseSelection),
-                        .init(route: .trainingPlan),
-                    ]
+                    rows: macCommonFunctionRows
                 )
 
                 macSettingsGroup(
@@ -421,6 +454,10 @@ struct ServicesView: View {
                 .environment(\.serviceEmbeddedNavigation, true)
         case .librarySeat:
             LibrarySeatView()
+                .environment(settings)
+                .environment(\.serviceEmbeddedNavigation, true)
+        case .cardBalance:
+            CardBalanceView()
                 .environment(settings)
                 .environment(\.serviceEmbeddedNavigation, true)
         }
@@ -541,6 +578,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
     case courseSelection
     case trainingPlan
     case librarySeat
+    case cardBalance
 
     var id: String { rawValue }
 
@@ -556,6 +594,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
         case .courseSelection: return "services.course_selection".localized
         case .trainingPlan: return "services.training_plan".localized
         case .librarySeat: return "library.seat.title".localized
+        case .cardBalance: return "services.card_balance".localized
         }
     }
 
@@ -571,6 +610,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
         case .courseSelection: return "checklist"
         case .trainingPlan: return "doc.text"
         case .librarySeat: return "book.closed"
+        case .cardBalance: return "creditcard"
         }
     }
 
@@ -586,6 +626,7 @@ private enum MacServiceRoute: String, CaseIterable, Hashable, Identifiable {
         case .courseSelection: return .indigo
         case .trainingPlan: return .mint
         case .librarySeat: return .teal
+        case .cardBalance: return .cyan
         }
     }
 }

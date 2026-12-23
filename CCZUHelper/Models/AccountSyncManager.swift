@@ -212,9 +212,7 @@ enum AccountSyncManager {
         }
         let username = settings.username
         do {
-            let response = try await settings.performJwqywxOperation { app in
-                try await app.getStudentBasicInfo()
-            }
+            let response = try await settings.fetchStudentBasicInfo()
             guard let info = response.message.first else { throw CCZUError.missingData("学生基本信息") }
             guard let username, settings.username == username, settings.isLoggedIn else { return .unavailable }
             let savedAvatarPath = settings.userAvatarPath

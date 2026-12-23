@@ -17,6 +17,7 @@ struct MacTeachingLoginModalView: View {
 
     @State private var username = ""
     @State private var password = ""
+    @State private var loginMethod: TeachingLoginMethod = .jwqywx
     @State private var isLoading = false
     @State private var showError = false
     @State private var errorMessage = ""
@@ -53,6 +54,15 @@ struct MacTeachingLoginModalView: View {
                 .padding(.bottom, 16)
 
                 VStack(spacing: 10) {
+                    Picker("login.method.title".localized, selection: $loginMethod) {
+                        ForEach(TeachingLoginMethod.allCases) { method in
+                            Text(method.displayName).tag(method)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .disabled(isLoading)
+
                     TextField("login.username.placeholder".localized, text: $username)
                         .textContentType(.username)
                         .textFieldStyle(.plain)
@@ -140,6 +150,9 @@ struct MacTeachingLoginModalView: View {
             if showError { TeachingErrorBanner(message: errorMessage) }
             if showSystemClosedAlert { TeachingErrorBanner(message: monitor.unavailableReason) }
         }
+        .onAppear {
+            loginMethod = settings.teachingLoginMethod
+        }
     }
 
     private var canLogin: Bool {
@@ -180,21 +193,24 @@ struct MacTeachingLoginModalView: View {
 
         Task {
             do {
-                let client = DefaultHTTPClient(username: username, password: password)
-                let app = JwqywxApplication(client: client)
+                if loginMethod == .sso {
+                    let client = DefaultHTTPClient(username: username, password: password)
+                    _ = try await client.ssoUniversalLogin()
+                    let userInfoResponse = try? await client.getWebVPNStudentBasicInfo()
+                    let realName = userInfoResponse?.message.first?.name
+                    await MainActor.run {
+                        completeLogin(realName: realName, ssoClient: client, jwqywxApp: nil)
+                    }
+                } else {
+                    let client = DefaultHTTPClient(username: username, password: password)
+                    let app = JwqywxApplication(client: client)
 
-                _ = try await app.login()
-                let userInfoResponse = try await app.getStudentBasicInfo()
-                let realName = userInfoResponse.message.first?.name
-
-                await MainActor.run {
-                    _ = AccountSyncManager.syncAccountToiCloud(username: username, password: password)
-                    settings.acceptTeachingLogin(app, username: username)
-                    settings.isLoggedIn = true
-                    settings.username = username
-                    settings.userDisplayName = realName ?? username
-                    isLoading = false
-                    dismiss()
+                    _ = try await app.login()
+                    let userInfoResponse = try await app.getStudentBasicInfo()
+                    let realName = userInfoResponse.message.first?.name
+                    await MainActor.run {
+                        completeLogin(realName: realName, ssoClient: nil, jwqywxApp: app)
+                    }
                 }
             } catch {
                 await MainActor.run {
@@ -206,6 +222,20 @@ struct MacTeachingLoginModalView: View {
         }
     }
     
+    private func completeLogin(realName: String?, ssoClient: DefaultHTTPClient?, jwqywxApp: JwqywxApplication?) {
+        _ = AccountSyncManager.syncAccountToiCloud(username: username, password: password)
+        if let ssoClient {
+            settings.acceptSSOLogin(ssoClient, username: username)
+        } else if let jwqywxApp {
+            settings.acceptTeachingLogin(jwqywxApp, username: username)
+        }
+        settings.isLoggedIn = true
+        settings.username = username
+        settings.userDisplayName = realName ?? username
+        isLoading = false
+        dismiss()
+    }
+
     /// 处理 macOS 测试账户登录
     private func handleTestAccountLogin() {
         isLoading = true

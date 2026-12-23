@@ -340,12 +340,26 @@ struct LibrarySeatView: View {
         .onChange(of: noShowPolicyRaw) { _, _ in
             handleNoShowPolicyChange()
         }
+        .onChange(of: selectedDate) { _, _ in
+            normalizeTodayTimeRangeIfNeeded()
+        }
+        .onChange(of: settings.username) { _, _ in
+            syncAccountFromTeachingIfNeeded()
+        }
+        .onChange(of: settings.teachingLoginMethod) { _, _ in
+            syncAccountFromTeachingIfNeeded()
+        }
         .task {
             // 仅首次进入时恢复会话；从座位图等子页面返回不再重复登录与刷新。
             guard !didBootstrap else { return }
             didBootstrap = true
+            normalizeTodayTimeRangeIfNeeded()
             if profiles.isEmpty {
                 profiles = LibrarySeatProfileStore.load()
+            }
+            // 设置页已通过统一身份认证（SSO）登录时，自动同步该账号并静默登录
+            if syncAccountFromTeachingIfNeeded() {
+                return
             }
             if seatUsername.isEmpty {
                 if let preferred = settings.username,
@@ -873,9 +887,13 @@ struct LibrarySeatView: View {
                 DatePicker("library.seat.date".localized, selection: $selectedDate, displayedComponents: .date)
                 DatePicker("library.seat.start_time".localized, selection: $beginDate, displayedComponents: .hourAndMinute)
                     .onChange(of: beginDate) { _, newValue in
+                        // 今天开始时间必须晚于当前时间并对齐到整点/半点
+                        if Calendar.current.isDateInToday(selectedDate) {
+                            normalizeTodayTimeRangeIfNeeded()
+                        }
                         // 结束时间不能早于（或等于）开始时间，自动顺延 1 小时
-                        if endDate <= newValue {
-                            endDate = newValue.addingTimeInterval(3600)
+                        if endDate <= beginDate {
+                            endDate = beginDate.addingTimeInterval(3600)
                         }
                     }
                 DatePicker(
@@ -1356,6 +1374,95 @@ struct LibrarySeatView: View {
         isAuthenticated = false
     }
 
+    /// 设置页当前已登录的统一身份认证（SSO）账号凭据。
+    private func syncedTeachingCredentials() -> (username: String, password: String)? {
+        guard settings.isLoggedIn,
+              settings.teachingLoginMethod == .sso,
+              let username = settings.username?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !username.isEmpty,
+              let account = AccountSyncManager.retrieveAccountFromiCloud(preferredUsername: username),
+              account.username.caseInsensitiveCompare(username) == .orderedSame,
+              !account.password.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return nil
+        }
+        return (username, account.password.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// 将设置页的 SSO 账号同步为当前座位系统账号；账号变化时重置会话并静默登录。
+    @MainActor
+    @discardableResult
+    private func syncAccountFromTeachingIfNeeded() -> Bool {
+        guard let synced = syncedTeachingCredentials() else { return false }
+        let sameAccount = seatUsername.trimmingCharacters(in: .whitespacesAndNewlines)
+            .caseInsensitiveCompare(synced.username) == .orderedSame
+        if !sameAccount {
+            resetSessionState()
+            tab = .today
+        }
+        let needsRefresh = !sameAccount || seatPassword != synced.password || library == nil
+        if needsRefresh {
+            seatUsername = synced.username
+            seatPassword = synced.password
+            KeychainHelper.save(
+                service: KeychainServices.librarySeatKeychain,
+                account: synced.username,
+                password: synced.password,
+                synchronizable: true
+            )
+            profiles = LibrarySeatProfileStore.upsert(
+                username: synced.username,
+                displayName: settings.userDisplayName
+            )
+            preparePlaceholderSession(username: synced.username, password: synced.password)
+            if LibrarySeatCacheStore.load(username: synced.username) != nil {
+                applyCachedSnapshot(for: synced.username)
+            } else {
+                reservations = NotificationHelper.cachedLibrarySeatReservations()
+            }
+            refreshNoShowAutomation()
+            startAutomationLoop()
+            Task { await silentRefresh() }
+        }
+        return true
+    }
+
+    /// 当前时间之后下一个整点/半点（严格大于当前时间）。
+    private static func nextHalfHourMinutes(after date: Date = Date()) -> Int {
+        let calendar = Calendar.current
+        let seconds = calendar.component(.hour, from: date) * 3600
+            + calendar.component(.minute, from: date) * 60
+            + calendar.component(.second, from: date)
+        let step = 30 * 60
+        let next = (seconds / step + 1) * step
+        return next / 60
+    }
+
+    /// 日期为今天时，把已过去的开始时间顺延到当前时间之后的整点/半点，避免默认时段无座导致自动切到次日。
+    @MainActor
+    private func normalizeTodayTimeRangeIfNeeded(now: Date = Date()) {
+        guard Calendar.current.isDateInToday(selectedDate) else { return }
+        let earliest = Self.nextHalfHourMinutes(after: now)
+        guard earliest < Self.closingMinutes else {
+            // 今天已无法预约，直接切到次日默认时段
+            if let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now) {
+                selectedDate = tomorrow
+                beginDate = Self.timeDate(hour: Self.openingMinutes / 60, minute: Self.openingMinutes % 60)
+                endDate = Self.timeDate(hour: 10, minute: 0)
+            }
+            return
+        }
+        let currentBegin = Self.minutes(from: beginDate)
+        let snapped = currentBegin % 30 == 0 ? currentBegin : ((currentBegin / 30) + 1) * 30
+        let latestStart = Self.closingMinutes - 30
+        let newBegin = min(max(earliest, snapped), latestStart)
+        guard newBegin != currentBegin else { return }
+        let duration = max(Self.minutes(from: endDate) - currentBegin, 60)
+        var newEnd = min(newBegin + duration, Self.closingMinutes)
+        if newEnd <= newBegin { newEnd = min(newBegin + 60, Self.closingMinutes) }
+        beginDate = Self.timeDate(hour: newBegin / 60, minute: newBegin % 60)
+        endDate = Self.timeDate(hour: newEnd / 60, minute: newEnd % 60)
+    }
+
     /// 清空当前账号在内存中的会话与页面数据（不清除账号列表与密码）。
     @MainActor
     private func resetSessionState() {
@@ -1746,6 +1853,7 @@ struct LibrarySeatView: View {
     @MainActor
     private func searchSeats() async {
         guard let roomID = selectedRoomID else { return }
+        normalizeTodayTimeRangeIfNeeded()
         guard endMinutes > beginMinutes else {
             errorMessage = LibrarySeatFeatureError.timeRangeInvalid.localizedDescription
             return
