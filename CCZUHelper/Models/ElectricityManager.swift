@@ -8,7 +8,6 @@
 import Foundation
 import SwiftUI
 import UserNotifications
-import CCZUKit
 
 /// 电费查询配置
 struct ElectricityConfig: Codable, Identifiable {
@@ -158,25 +157,18 @@ class ElectricityManager {
     
     /// 查询所有配置的电费
     @MainActor
-    func queryAllElectricity(with settings: AppSettings) async {
+    func queryAllElectricity(with _: AppSettings) async {
         guard !configs.isEmpty else { return }
-        guard let username = settings.username,
-              let password = KeychainHelper.read(service: KeychainServices.localKeychain, account: username) else {
-            return
-        }
-        
+
         do {
-            let client = DefaultHTTPClient(username: username, password: password)
-            let app = JwqywxApplication(client: client)
-            
+            try await ElectricityCampusCardSession.shared.ensureLogin()
             for config in configs {
-                let area = ElectricityArea(area: config.areaName, areaname: config.areaName, aid: config.areaId)
-                let building = Building(building: config.buildingName, buildingid: config.buildingId)
-                
-                let response = try await app.queryElectricity(area: area, building: building, roomId: config.roomId)
-                
-                if let balance = ElectricityMessageParser.parseBalance(from: response.errmsg) {
-                    addRecord(for: config.id, balance: balance)
+                do {
+                    if let balance = try await ElectricityCampusCardSession.shared.queryElectricity(for: config) {
+                        addRecord(for: config.id, balance: balance)
+                    }
+                } catch {
+                    print("定时查询电费失败（\(config.displayName)）: \(error)")
                 }
             }
         } catch {

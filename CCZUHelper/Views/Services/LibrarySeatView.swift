@@ -69,6 +69,8 @@ struct LibrarySeatView: View {
     @State private var lastTimedPlanCheck = Date.distantPast
     @State private var loginTask: Task<LibrarySeatApplication?, Never>?
     @State private var lastLoginError: String?
+    @State private var seatSearchTask: Task<Void, Never>?
+    @State private var seatQueryRevision = 0
 
     private enum Tab: String, CaseIterable, Identifiable {
         case today
@@ -342,6 +344,20 @@ struct LibrarySeatView: View {
         }
         .onChange(of: selectedDate) { _, _ in
             normalizeTodayTimeRangeIfNeeded()
+        }
+        .onChange(of: selectedBuildingID) { _, _ in
+            handleBuildingOrRoomChange()
+        }
+        .onChange(of: selectedRoomID) { _, _ in
+            handleBuildingOrRoomChange()
+        }
+        .onChange(of: tab) { _, newTab in
+            if newTab == .reserve {
+                scheduleSeatSearchIfNeeded()
+            } else {
+                seatSearchTask?.cancel()
+                seatSearchTask = nil
+            }
         }
         .onChange(of: settings.username) { _, _ in
             syncAccountFromTeachingIfNeeded()
@@ -1468,6 +1484,9 @@ struct LibrarySeatView: View {
     private func resetSessionState() {
         loginTask?.cancel()
         loginTask = nil
+        seatSearchTask?.cancel()
+        seatSearchTask = nil
+        seatQueryRevision += 1
         library = nil
         isAuthenticated = false
         buildings = []
@@ -1499,8 +1518,7 @@ struct LibrarySeatView: View {
         buildings = snapshot.buildings
         rooms = snapshot.rooms
         reservations = snapshot.reservations
-        if selectedBuildingID == nil { selectedBuildingID = buildings.first?.id }
-        if selectedRoomID == nil { selectedRoomID = filteredRooms.first?.id }
+        normalizeBuildingAndRoomSelection()
         statsDayOffset = snapshot.statsDayOffset
         let currentStatsDate = LibrarySeatDateFormatter.string(from: statsDate)
         if snapshot.statsDate == currentStatsDate, !snapshot.roomStats.isEmpty {
@@ -1637,16 +1655,7 @@ struct LibrarySeatView: View {
             buildings = newBuildings
             rooms = newRooms
             reservations = newReservations
-            if let id = selectedBuildingID, newBuildings.contains(where: { $0.id == id }) {
-                // 保留已选馆区
-            } else {
-                selectedBuildingID = newBuildings.first?.id
-            }
-            if let id = selectedRoomID, newRooms.contains(where: { $0.id == id }) {
-                // 保留已选阅览室
-            } else {
-                selectedRoomID = filteredRooms.first?.id
-            }
+            normalizeBuildingAndRoomSelection()
             await syncReservationNotifications()
             persistSnapshot()
         } catch {
@@ -1828,8 +1837,7 @@ struct LibrarySeatView: View {
             buildings = newBuildings
             rooms = newRooms
             reservations = newReservations
-            if selectedBuildingID == nil { selectedBuildingID = buildings.first?.id }
-            if selectedRoomID == nil { selectedRoomID = filteredRooms.first?.id }
+            normalizeBuildingAndRoomSelection()
             await syncReservationNotifications()
             statsLoadedDate = nil
             roomStats = [:]
@@ -1850,40 +1858,94 @@ struct LibrarySeatView: View {
         refreshNoShowAutomation()
     }
 
+    /// 馆区与阅览室保持一致：馆区变化或数据刷新后，阅览室始终有合法的默认值。
+    @MainActor
+    private func normalizeBuildingAndRoomSelection() {
+        if let buildingID = selectedBuildingID, buildings.contains(where: { $0.id == buildingID }) {
+            // 保留已选馆区
+        } else {
+            selectedBuildingID = buildings.first?.id
+        }
+        if let roomID = selectedRoomID, filteredRooms.contains(where: { $0.id == roomID }) {
+            // 保留当前馆区内的阅览室
+        } else {
+            selectedRoomID = filteredRooms.first?.id
+        }
+    }
+
+    /// 馆区或阅览室变化后：清空旧馆区的座位结果，待馆区和阅览室都确定后再查询。
+    @MainActor
+    private func handleBuildingOrRoomChange() {
+        normalizeBuildingAndRoomSelection()
+        seats = []
+        seatQueryRevision += 1
+        scheduleSeatSearchIfNeeded()
+    }
+
+    /// 在预约页且馆区、阅览室均已确定时，防抖触发座位查询。
+    @MainActor
+    private func scheduleSeatSearchIfNeeded() {
+        guard tab == .reserve, library != nil,
+              selectedBuildingID != nil, selectedRoomID != nil else {
+            seatSearchTask?.cancel()
+            seatSearchTask = nil
+            return
+        }
+        seatSearchTask?.cancel()
+        seatSearchTask = Task {
+            try? await Task.sleep(nanoseconds: 120_000_000)
+            guard !Task.isCancelled else { return }
+            await searchSeats()
+        }
+    }
+
     @MainActor
     private func searchSeats() async {
-        guard let roomID = selectedRoomID else { return }
+        seatQueryRevision += 1
+        let revision = seatQueryRevision
+        guard let buildingID = selectedBuildingID, let roomID = selectedRoomID else { return }
         normalizeTodayTimeRangeIfNeeded()
         guard endMinutes > beginMinutes else {
             errorMessage = LibrarySeatFeatureError.timeRangeInvalid.localizedDescription
             return
         }
         guard let library = await ensureSession() else { return }
+        guard revision == seatQueryRevision,
+              selectedBuildingID == buildingID, selectedRoomID == roomID else { return }
         isBusy = true
         errorMessage = nil
-        defer { isBusy = false }
+        defer {
+            if revision == seatQueryRevision { isBusy = false }
+        }
         do {
             let targetDate = selectedDate
+            let begin = beginMinutes
+            let end = endMinutes
             var result = try await library.searchSeats(
                 roomId: roomID,
                 date: LibrarySeatDateFormatter.string(from: targetDate),
-                begin: beginMinutes,
-                end: endMinutes
+                begin: begin,
+                end: end
             )
+            guard revision == seatQueryRevision,
+                  selectedBuildingID == buildingID, selectedRoomID == roomID else { return }
             // 当天没有可选座位时自动切到下一天并重新查询。
             if !Self.hasAvailableSeat(result),
                let nextDay = Calendar.current.date(byAdding: .day, value: 1, to: targetDate) {
                 let nextResult = try await library.searchSeats(
                     roomId: roomID,
                     date: LibrarySeatDateFormatter.string(from: nextDay),
-                    begin: beginMinutes,
-                    end: endMinutes
+                    begin: begin,
+                    end: end
                 )
+                guard revision == seatQueryRevision,
+                      selectedBuildingID == buildingID, selectedRoomID == roomID else { return }
                 selectedDate = nextDay
                 result = nextResult
             }
             seats = result
         } catch {
+            guard revision == seatQueryRevision else { return }
             errorMessage = TeachingErrorPresentation.message(for: error) ?? error.localizedDescription
         }
     }
