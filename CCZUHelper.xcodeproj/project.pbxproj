@@ -17,8 +17,8 @@
 		451C3ECC30DBB3BB00DE6DE4 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECB30DBB3BB00DE6DE4 /* Realtime */; };
 		451C3ECE30DBB3BB00DE6DE4 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECD30DBB3BB00DE6DE4 /* Storage */; };
 		451C3ED030DBB3BB00DE6DE4 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ECF30DBB3BB00DE6DE4 /* Supabase */; };
-		451C3ED330DBB61200DE6DE4 /* Mantis in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED230DBB61200DE6DE4 /* Mantis */; };
-		451C3ED530DBB61200DE6DE4 /* MantisCore in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED430DBB61200DE6DE4 /* MantisCore */; };
+		451C3ED330DBB61200DE6DE4 /* Mantis in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED230DBB61200DE6DE4 /* Mantis */; platformFilter = ios; };
+		451C3ED530DBB61200DE6DE4 /* MantisCore in Frameworks */ = {isa = PBXBuildFile; productRef = 451C3ED430DBB61200DE6DE4 /* MantisCore */; platformFilter = ios; };
 		4555E0352EE1D1FC008E1606 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0342EE1D1FC008E1606 /* WidgetKit.framework */; };
 		4555E0372EE1D1FC008E1606 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4555E0362EE1D1FC008E1606 /* SwiftUI.framework */; };
 		4555E0442EE1D1FD008E1606 /* CCZUHelperWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4555E0322EE1D1FC008E1606 /* CCZUHelperWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };

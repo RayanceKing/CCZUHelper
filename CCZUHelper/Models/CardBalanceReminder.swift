@@ -82,7 +82,12 @@ enum CardBalanceReminder {
         await NotificationHelper.requestAuthorizationIfNeeded()
         let center = UNUserNotificationCenter.current()
         let authorization = await center.notificationSettings().authorizationStatus
-        guard authorization == .authorized || authorization == .provisional || authorization == .ephemeral else {
+        #if os(iOS) || os(watchOS) || os(visionOS)
+        let isAuthorized = authorization == .authorized || authorization == .provisional || authorization == .ephemeral
+        #else
+        let isAuthorized = authorization == .authorized || authorization == .provisional
+        #endif
+        guard isAuthorized else {
             return
         }
 
