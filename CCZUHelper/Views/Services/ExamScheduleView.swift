@@ -22,6 +22,7 @@ struct ExamScheduleView: View {
     @State private var isLoading = false
     @State private var errorMessage: String?
     @State private var showScheduledOnly = false
+    @AppStorage("exam.show_upcoming_only") private var showUpcomingOnly = false
     
     @State private var editingExam: ExamItem?
     @State private var isPresentingEditor = false
@@ -120,6 +121,7 @@ struct ExamScheduleView: View {
             // 筛选器部分
             Section {
                 Toggle("exam.show_scheduled_only".localized, isOn: $showScheduledOnly)
+                Toggle("exam.show_upcoming_only".localized, isOn: $showUpcomingOnly)
             }
             
             // 统计信息
@@ -156,7 +158,7 @@ struct ExamScheduleView: View {
                     // 当筛选后没有数据时，保持页面结构，仅在列表内提示
                     HStack {
                         Spacer()
-                        Text(showScheduledOnly ? "exam.no_scheduled".localized : "exam.no_exams".localized)
+                        Text(emptyListMessage)
                             .foregroundStyle(.secondary)
                             .font(.subheadline)
                         Spacer()
@@ -183,11 +185,17 @@ struct ExamScheduleView: View {
         #endif
     }
     
-    private var filteredExams: [ExamItem] {
-        if showScheduledOnly {
-            return scheduledExams
+    private var emptyListMessage: String {
+        if showUpcomingOnly && !allExams.isEmpty {
+            return "exam.no_upcoming".localized
         }
-        return allExams
+        return showScheduledOnly ? "exam.no_scheduled".localized : "exam.no_exams".localized
+    }
+
+    private var filteredExams: [ExamItem] {
+        let base = showScheduledOnly ? scheduledExams : allExams
+        guard showUpcomingOnly else { return base }
+        return base.filter { !$0.isExpired }
     }
     
     private var scheduledExams: [ExamItem] {
@@ -353,6 +361,31 @@ struct ExamItem: Identifiable, Codable {
     
     var isScheduled: Bool {
         examTime != nil
+    }
+
+    /// 考试是否已过期：结束时间早于当前时间；无结束时间时按开始时间判断。无法解析则不隐藏。
+    var isExpired: Bool {
+        guard let examTime, !examTime.isEmpty,
+              let start = AppDateFormatting.parseChineseExamDateTime(examTime) else {
+            return false
+        }
+        let now = Date()
+        if let end = Self.parseEndDate(from: examTime) {
+            return end <= now
+        }
+        return start <= now
+    }
+
+    private static func parseEndDate(from timeString: String) -> Date? {
+        let parts = timeString.components(separatedBy: "--")
+        guard parts.count >= 2 else { return nil }
+        let datePart = timeString.components(separatedBy: " ").first ?? ""
+        let endTime = parts[1].trimmingCharacters(in: .whitespaces)
+        guard !datePart.isEmpty, !endTime.isEmpty else { return nil }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "zh_CN")
+        formatter.dateFormat = "yyyy年MM月dd日 HH:mm"
+        return formatter.date(from: "\(datePart) \(endTime)")
     }
     
     // 自定义 Codable 实现，id 在解码时生成新值
