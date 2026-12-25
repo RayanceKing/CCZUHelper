@@ -444,12 +444,8 @@
         }
       }
     },
-    "¥" : {
-
-    },
-    "20" : {
-
-    },
+    "¥" : {},
+    "20" : {},
     "account.confirm_delete" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -41990,6 +41986,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "節假日「休」日不提醒課程"
+          }
+        }
+      }
+    },
+    "exam.show_upcoming_only" : {
+      "comment" : "",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show upcoming exams only"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未開始の試験のみ表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예정된 시험만 표시"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只显示未开考考试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只顯示未開考考試"
+          }
+        }
+      }
+    },
+    "exam.no_upcoming" : {
+      "comment" : "",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No upcoming exams"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未開始の試験はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예정된 시험이 없습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无未开考的考试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫無未開考的考試"
           }
         }
       }
